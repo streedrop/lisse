@@ -1,0 +1,19 @@
+{
+  "name": "lisse",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "bootstrap": "^5.3.9",
+    "lit-html": "^3.3.3"
+  }
+}
