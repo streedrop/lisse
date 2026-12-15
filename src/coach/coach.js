@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { publicPhotoUrl } from '../supabase';
+import { photo } from '../photo';
 import { lienMain } from '../main/main';
 
 import { getCoach } from './api';
@@ -25,9 +25,7 @@ export async function pageCoach(id){
 
         <h1>${coach.prenom} ${coach.nom}</h1>
         <p>Coach pour l'équipe ${coach.equipe.nom}</p>
-        <img src=${publicPhotoUrl(`coach/${coach.id}.jpg`)} alt="${coach.prenom} ${coach.nom}" class="img-fluid" @error=${(e) => e.target.hidden = true}
-         style="width: 400px; height: 400px; object-fit: cover;">
-        <br/>
+        ${photo(`coach/${coach.id}.jpg`, `${coach.prenom} ${coach.nom}`, 400, 400)}
         ${lienMain()}
     `;
 }
