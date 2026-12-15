@@ -5,3 +5,9 @@ export async function getEcoles() {
   if (error) throw error;
   return data;
 }
+
+export async function getEcole(id) {
+  const { data, error } = await supabase.from('ecole').select('*').eq('id', id).single();
+  if (error) throw error;
+  return data;
+}

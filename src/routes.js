@@ -3,16 +3,21 @@ import { html, render } from 'lit-html';
 
 import { pageMain } from './main/main';
 import { pageEcoles } from './ecoles/ecoles';
+import { pageEcole } from './ecoles/ecole';
+import { pageEquipes } from './equipes/equipes';
 
 const routes = {
-  '#/': pageMain,
-  '#/ecoles': pageEcoles,
+  '': pageMain,
+  'ecoles': pageEcoles,
+  'ecole': pageEcole,
+  'equipes': pageEquipes,
 };
 
 async function afficher() {
   const hash = location.hash;
-  const page = routes[hash] ?? pageMain;
-  const contenu = await page();
+  const [, nom = '', id] = hash.split('/'); // '#/ecole/33' → ['#', 'ecole', '33']
+  const page = routes[nom] ?? pageMain;
+  const contenu = await page(id);
 
   if (hash !== location.hash) return;
 

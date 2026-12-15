@@ -1,8 +1,12 @@
 import { html } from 'lit-html';
 
 import { lienEcoles } from '../ecoles/ecoles';
+import { lienEquipes } from '../equipes/equipes';
 
 export const pageMain = () => html`
     <h1>Gestionnaire LISSE</h1>
-    ${lienEcoles()}
+    <ul class="list-group">
+        <li class="list-group-item">${lienEcoles()}</li>
+        <li class="list-group-item">${lienEquipes()}</li>
+    </ul>
 `;

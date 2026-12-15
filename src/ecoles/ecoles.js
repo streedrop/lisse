@@ -4,6 +4,8 @@ import { backMain } from '../main/back';
 
 import { getEcoles } from './api';
 
+import { lienEcole } from './ecole';
+
 export const lienEcoles = () => html`
     <a href="#/ecoles">Écoles</a>
 `;
@@ -14,7 +16,7 @@ export async function pageEcoles(){
     return html`
         <h1>Écoles de la LISSE</h1>
         <ul class="list-group">
-        ${ecoles.map((ecole) => html`<li class="list-group-item">${ecole.nom}</li>`)}
+        ${ecoles.map((ecole) => html`<li class="list-group-item">${lienEcole(ecole.id, ecole.nom)}</li>`)}
         </ul>
         ${backMain()}
     `;
