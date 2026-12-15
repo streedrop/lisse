@@ -5,6 +5,7 @@ import { lienMain } from '../main/main';
 import { getEquipe } from './api';
 
 import { getCoachsParEquipe } from '../coach/api';
+import { lienCoach } from '../coach/coach';
 
 export function lienEquipe(id, nom, is_juv) {
     return html`
@@ -31,7 +32,7 @@ export async function pageEquipe(id){
             <section>
                 <h2>Coach${coachs.length > 1 ? "s" : ""}</h2>
                 <ul class="list-group">
-                ${coachs.map((coach) => html`<li class="list-group-item">${coach.prenom} ${coach.nom}</li>`)}
+                ${coachs.map((coach) => html`<li class="list-group-item">${lienCoach(coach.id, coach.prenom, coach.nom)}</li>`)}
                 </ul>
             </section>
         ` : ''}

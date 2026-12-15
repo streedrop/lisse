@@ -7,6 +7,7 @@ import { pageEcole } from './ecoles/ecole';
 import { pageEquipes } from './equipes/equipes';
 import { pageEquipe } from './equipes/equipe';
 import { pageCoachs } from './coach/coachs';
+import { pageCoach } from './coach/coach';
 
 const routes = {
   '': pageMain,
@@ -14,7 +15,8 @@ const routes = {
   'ecole': pageEcole,
   'equipes': pageEquipes,
   'equipe': pageEquipe,
-  'coachs': pageCoachs
+  'coachs': pageCoachs,
+  'coach' : pageCoach
 };
 
 async function afficher() {
