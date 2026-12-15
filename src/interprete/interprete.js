@@ -1,9 +1,9 @@
 import { html } from 'lit-html';
 
-export function lienInterprete(prenom, nom, is_cap, secondaire) {
+export function lienInterprete(interprete) {
     return html`
-        ${is_cap ? "(C)" : ""}
-        ${prenom} ${nom}
-        ${secondaire ? `(Secondaire ${secondaire})` : ""}
+        ${interprete.is_cap ? "(C)" : ""}
+        ${interprete.prenom} ${interprete.nom}
+        ${interprete.secondaire ? `(Secondaire ${interprete.secondaire})` : ""}
     `;
 }

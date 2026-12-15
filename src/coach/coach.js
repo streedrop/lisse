@@ -5,9 +5,9 @@ import { lienMain } from '../main/main';
 
 import { getCoach } from './api';
 
-export function lienCoach(id, prenom, nom) {
+export function lienCoach(coach) {
     return html`
-        <a href="#/coach/${id}">${prenom} ${nom}</a>
+        <a href="#/coach/${coach.id}">${coach.prenom} ${coach.nom}</a>
     `;
 }
 

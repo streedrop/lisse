@@ -23,7 +23,7 @@ export async function pageCoachs(){
 
         <h1>Coachs de la LISSE</h1>
         <ul class="list-group">
-        ${coachs.map((coach) => html`<li class="list-group-item">${lienCoach(coach.id, coach.prenom, coach.nom)} (${coach.equipe.nom})</li>`)}
+        ${coachs.map((coach) => html`<li class="list-group-item">${lienCoach(coach)} (${coach.equipe.nom})</li>`)}
         </ul>
         ${lienMain()}
     `;

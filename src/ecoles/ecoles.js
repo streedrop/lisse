@@ -23,7 +23,7 @@ export async function pageEcoles(){
 
         <h1>Écoles de la LISSE</h1>
         <ul class="list-group">
-        ${ecoles.map((ecole) => html`<li class="list-group-item">${lienEcole(ecole.id, ecole.nom)}</li>`)}
+        ${ecoles.map((ecole) => html`<li class="list-group-item">${lienEcole(ecole)}</li>`)}
         </ul>
         ${lienMain()}
     `;

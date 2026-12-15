@@ -8,9 +8,9 @@ import { getEquipesParEcole } from '../equipes/api';
 
 import { lienEquipe } from '../equipes/equipe';
 
-export function lienEcole(id, nom) {
+export function lienEcole(ecole) {
     return html`
-        <a href="#/ecole/${id}">${nom}</a>
+        <a href="#/ecole/${ecole.id}">${ecole.nom}</a>
     `;
 }
 
@@ -31,7 +31,7 @@ export async function pageEcole(id){
         ${photo(`ecole/${ecole.id}.jpg`, ecole.nom, 400, 300)}
         <h2>Équipes</h2>
         <ul class="list-group">
-        ${equipes.map((equipe) => html`<li class="list-group-item">${lienEquipe(equipe.id, equipe.nom ?? equipe.ecole.nom, equipe.is_juv)}</li>`)}
+        ${equipes.map((equipe) => html`<li class="list-group-item">${lienEquipe(equipe)}</li>`)}
         </ul>
         ${lienMain()}
     `;

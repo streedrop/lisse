@@ -22,7 +22,7 @@ export async function pageInterpretes(){
 
         <h1>Interprètes de la LISSE</h1>
         <ul class="list-group">
-        ${interpretes.map((interprete) => html`<li class="list-group-item">${lienInterprete(interprete.prenom, interprete.nom, interprete.is_cap, interprete.secondaire)}</li>`)}
+        ${interpretes.map((interprete) => html`<li class="list-group-item">${lienInterprete(interprete)}</li>`)}
         </ul>
         ${lienMain()}
     `;

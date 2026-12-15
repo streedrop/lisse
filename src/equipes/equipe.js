@@ -9,9 +9,9 @@ import { lienInterprete } from '../interprete/interprete';
 import { getCoachsParEquipe } from '../coach/api';
 import { lienCoach } from '../coach/coach';
 
-export function lienEquipe(id, nom, is_juv) {
+export function lienEquipe(equipe) {
     return html`
-        <a href="#/equipe/${id}">${nom} (${is_juv ? "Juvénile" : "Cadet"})</a>
+        <a href="#/equipe/${equipe.id}">${equipe.nom ?? equipe.ecole.nom} (${equipe.is_juv ? "Juvénile" : "Cadet"})</a>
     `;
 }
 
@@ -35,7 +35,7 @@ export async function pageEquipe(id){
             <section>
                 <h2>Coach${coachs.length > 1 ? "s" : ""}</h2>
                 <ul class="list-group">
-                ${coachs.map((coach) => html`<li class="list-group-item">${lienCoach(coach.id, coach.prenom, coach.nom)}</li>`)}
+                ${coachs.map((coach) => html`<li class="list-group-item">${lienCoach(coach)}</li>`)}
                 </ul>
             </section>
         ` : ''}
@@ -43,7 +43,7 @@ export async function pageEquipe(id){
             <section>
                 <h2>Interprète${interpretes.length > 1 ? "s" : ""}</h2>
                 <ul class="list-group">
-                ${interpretes.map((interprete) => html`<li class="list-group-item">${lienInterprete(interprete.prenom, interprete.nom, interprete.is_cap, interprete.secondaire)}</li>`)}
+                ${interpretes.map((interprete) => html`<li class="list-group-item">${lienInterprete(interprete)}</li>`)}
                 </ul>
             </section>
         ` : ''}
