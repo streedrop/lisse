@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { backMain } from '../main/back';
+import { lienMain } from '../main/main';
 
 import { getEquipe } from './api';
 
@@ -27,6 +27,6 @@ export async function pageEquipe(id){
                 </ul>
             </section>
         ` : ''}
-        ${backMain()}
+        ${lienMain()}
     `;
 }

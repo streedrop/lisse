@@ -4,6 +4,10 @@ import { lienEcoles } from '../ecoles/ecoles';
 import { lienEquipes } from '../equipes/equipes';
 import { lienCoachs } from '../coach/coachs';
 
+export const lienMain = () => html`
+    <a href="#/">Retourner à l'accueil</a>
+`;
+
 export const pageMain = () => html`
     <h1>Gestionnaire LISSE</h1>
     <ul class="list-group">

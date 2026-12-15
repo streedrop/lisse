@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { backMain } from '../main/back';
+import { lienMain } from '../main/main';
 
 import { getEcole } from './api';
 import { getEquipesParEcole } from '../equipes/api';
@@ -23,6 +23,6 @@ export async function pageEcole(id){
         <ul class="list-group">
         ${equipes.map((equipe) => html`<li class="list-group-item">${lienEquipe(equipe.id, equipe.nom ?? equipe.ecole.nom, equipe.is_juv)}</li>`)}
         </ul>
-        ${backMain()}
+        ${lienMain()}
     `;
 }
