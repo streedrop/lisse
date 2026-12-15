@@ -1,5 +1,7 @@
 import { html } from 'lit-html';
 
+import logo from '../assets/Logo_LISSE_couleur.png';
+
 import { lienEcoles } from '../ecoles/ecoles';
 import { lienEquipes } from '../equipes/equipes';
 import { lienCoachs } from '../coach/coachs';
@@ -15,6 +17,8 @@ export const pageMain = () => html`
             <li class="breadcrumb-item active" aria-current="page">Accueil</li>
         </ol>
     </nav>
+
+    <img src=${logo} alt="Logo" style="height: 200px; object-fit: contain;">
     
     <h1>Gestionnaire LISSE</h1>
     <ul class="list-group">
