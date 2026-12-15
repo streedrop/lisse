@@ -5,12 +5,16 @@ import { pageMain } from './main/main';
 import { pageEcoles } from './ecoles/ecoles';
 import { pageEcole } from './ecoles/ecole';
 import { pageEquipes } from './equipes/equipes';
+import { pageEquipe } from './equipes/equipe';
+import { pageCoachs } from './coach/coachs';
 
 const routes = {
   '': pageMain,
   'ecoles': pageEcoles,
   'ecole': pageEcole,
   'equipes': pageEquipes,
+  'equipe': pageEquipe,
+  'coachs': pageCoachs
 };
 
 async function afficher() {
