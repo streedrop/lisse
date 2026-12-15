@@ -1,4 +1,5 @@
 import { html } from 'lit-html';
+import { photoCard } from '../photo';
 
 import { lienMain } from '../main/main';
 
@@ -22,9 +23,18 @@ export async function pageEcoles(){
         </nav>
 
         <h1>Écoles de la LISSE</h1>
-        <ul class="list-group">
-        ${ecoles.map((ecole) => html`<li class="list-group-item">${lienEcole(ecole)}</li>`)}
-        </ul>
+        <div class="d-flex flex-wrap justify-content-between row-gap-3">
+            ${ecoles.map((ecole) => html`
+                <div class="card" style="width: 18rem;">
+                    ${photoCard(`ecole/${ecole.id}.jpg`, ecole.nom, 175)}
+                    <div class="card-body">
+                        <h5 class="card-title">${ecole.nom}</h5>
+                        <p class="card-text">${ecole.adresse}</p>
+                        <a href="#/ecole/${ecole.id}" class="btn btn-primary">Voir</a>
+                    </div>
+                </div>
+            `)}
+        </div>
         ${lienMain()}
     `;
 }

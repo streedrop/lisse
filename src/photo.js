@@ -25,3 +25,7 @@ export const photo = (url, alt, width, height) => keyed(url, html`
       @error=${(e) => resolved(e, false)}>
   </div>
 `);
+
+export const photoCard = (url, alt, height = 200) => html`
+  <img src=${publicUrl(url)} class="card-img-top" alt=${alt} style="height: ${height}px; object-fit: cover;" />
+  `
