@@ -9,6 +9,12 @@ export const lienMain = () => html`
 `;
 
 export const pageMain = () => html`
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item active" aria-current="page">Accueil</li>
+        </ol>
+    </nav>
+    
     <h1>Gestionnaire LISSE</h1>
     <ul class="list-group">
         <li class="list-group-item">${lienEcoles()}</li>

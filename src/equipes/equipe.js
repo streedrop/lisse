@@ -17,6 +17,14 @@ export async function pageEquipe(id){
     const coachs = await getCoachsParEquipe(id);
 
     return html`
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="#/equipes">Équipes</a></li>
+                <li class="breadcrumb-item active" aria-current="page">${equipe.nom ?? equipe.ecole.nom}</li>
+            </ol>
+        </nav>
+
         <h1>${equipe.nom ?? equipe.ecole.nom}</h1>
         <p>Équipe ${equipe.is_juv ? "juvénile" : "cadette"}</p>
         ${coachs.length > 0 ? html`

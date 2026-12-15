@@ -18,6 +18,14 @@ export async function pageEcole(id){
     const equipes = await getEquipesParEcole(id);
 
     return html`
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="#/ecoles">Écoles</a></li>
+                <li class="breadcrumb-item active" aria-current="page">${ecole.nom}</li>
+            </ol>
+        </nav>
+
         <h1>${ecole.nom}</h1>
         <h2>Équipes</h2>
         <ul class="list-group">
