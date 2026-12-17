@@ -1,12 +1,12 @@
 import { html } from 'lit-html';
 
-import { photo } from '../photo';
+import { photo, publicUrl } from '../photo';
 import { lienMain } from '../main/main';
 
 import { getCoach } from './api';
 
 export async function pageCoach(id){
-    const {prenom, nom, equipe} = await getCoach(id);
+    const {prenom, nom, equipe, photoUrl} = await getCoach(id);
 
     return html`
         <nav aria-label="breadcrumb">
@@ -19,7 +19,7 @@ export async function pageCoach(id){
 
         <h1>${prenom} ${nom}</h1>
         <p>Coach pour l'équipe ${equipe.nom}</p>
-        ${photo(`coach/${id}.jpg`, `${prenom} ${nom}`, 400, 400)}
+        ${photo(photoUrl, `${prenom} ${nom}`, 400, 400)}
         ${lienMain()}
     `;
 }

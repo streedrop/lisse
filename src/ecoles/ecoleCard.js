@@ -1,12 +1,12 @@
 import { html } from 'lit-html';
 
-import { photoCard } from '../photo';
+import { publicUrl, photoCard } from '../photo';
 
 export function ecoleCard(ecole) {
     const { id, nom, adresse } = ecole;
     return html`
         <div class="card" style="width: 18rem;">
-            ${photoCard(`ecole/${id}.jpg`, nom, 175)}
+            ${photoCard(publicUrl(`ecole/${id}.jpg`), nom, 175)}
             <div class="card-body">
                 <h5 class="card-title">${nom}</h5>
                 <p class="card-text">${adresse}</p>
