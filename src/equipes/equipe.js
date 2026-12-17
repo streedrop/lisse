@@ -8,10 +8,11 @@ import { getInterpretesParEquipe } from '../interprete/api';
 import { interpreteCard } from '../interprete/interpreteCard';
 import { getCoachsParEquipe } from '../coach/api';
 import { coachCard } from '../coach/coachCard';
+import { photo, publicUrl } from '../photo';
 
 export function lienEquipe(equipe) {
     return html`
-        <a href="#/equipe/${equipe.id}">${equipe.nom ?? equipe.ecole.nom} (${equipe.is_juv ? "Juvénile" : "Cadet"})</a>
+        <a href="#/equipe/${equipe.id}">${equipe?.nom ?? equipe.ecole.nom} (${equipe.is_juv ? "Juvénile" : "Cadet"})</a>
     `;
 }
 
@@ -33,6 +34,7 @@ export async function pageEquipe(id){
 
         <h1>${nomEquipe}</h1>
         <p>Équipe ${is_juv ? "juvénile" : "cadette"}</p>
+        ${photo(publicUrl(`equipe/${id}.jpg`), `${nom}`, 400, 400)}
         ${coachs.length > 0 ? html`
             <section>
                 <h2>Coach${coachs.length > 1 ? "s" : ""}</h2>
@@ -43,7 +45,7 @@ export async function pageEquipe(id){
         ` : ''}
         ${interpretes.length > 0 ? html`
             <section>
-                <h2>Interprète${interpretes.length > 1 ? "s" : ""}</h2>
+                <h2 id="interpretes">Interprète${interpretes.length > 1 ? "s" : ""}</h2>
                 <div class="d-flex flex-wrap gap-3">
                     ${interpretes.map((interprete) => interpreteCard(interprete))}
                 </div>

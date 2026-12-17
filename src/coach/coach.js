@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { photo, publicUrl } from '../photo';
+import { photo } from '../photo';
 import { lienMain } from '../main/main';
 
 import { getCoach } from './api';
@@ -18,7 +18,7 @@ export async function pageCoach(id){
         </nav>
 
         <h1>${prenom} ${nom}</h1>
-        <p>Coach pour l'équipe ${equipe.nom}</p>
+        <p>Coach pour l'équipe ${equipe?.nom}</p>
         ${photo(photoUrl, `${prenom} ${nom}`, 400, 400)}
         ${lienMain()}
     `;

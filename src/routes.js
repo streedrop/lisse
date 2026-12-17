@@ -28,7 +28,7 @@ const routes = {
 
 async function afficher() {
   const hash = location.hash;
-  const [, nom = '', id] = hash.split('/'); // '#/ecole/33' → ['#', 'ecole', '33']
+  const [, nom = '', id, section] = hash.split('/'); // '#/equipe/4/interpretes' → ['#', 'equipe', '4', 'interpretes']
   const page = routes[nom] ?? pageMain;
   const contenu = await page(id);
 
@@ -40,6 +40,9 @@ async function afficher() {
       ${contenu}
     </div>
     `, app);
+
+  if(section)
+    document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
 }
 
 window.addEventListener('hashchange', afficher);

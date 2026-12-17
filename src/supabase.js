@@ -15,7 +15,6 @@ export async function getSupabase() {
 
   const { error } = await login;
   if (error) {
-    login = undefined; // permet de réessayer
     console.log(error);
     //throw error;
   }

@@ -21,9 +21,9 @@ export async function pageInterpretes(){
         </nav>
 
         <h1>Interprètes de la LISSE</h1>
-        <ul class="list-group w-50">
+        <div class="list-group w-50">
             ${interpretes.map((interprete) => interpreteListItem(interprete))}
-        </ul>
+        </div>
         ${lienMain()}
     `;
 }
