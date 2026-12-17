@@ -1,14 +1,13 @@
 import { html } from 'lit-html';
-import { photoCard } from '../photo';
 
 import { lienMain } from '../main/main';
 
 import { getEquipe } from './api';
 
 import { getInterpretesParEquipe } from '../interprete/api';
-import { lienInterprete } from '../interprete/interprete';
+import { interpreteCard } from '../interprete/interpreteCard';
 import { getCoachsParEquipe } from '../coach/api';
-import { lienCoach } from '../coach/coach';
+import { coachCard } from '../coach/coachCard';
 
 export function lienEquipe(equipe) {
     return html`
@@ -17,43 +16,37 @@ export function lienEquipe(equipe) {
 }
 
 export async function pageEquipe(id){
-    const equipe = await getEquipe(id);
+    const { ecole, nom, is_juv } = await getEquipe(id);
     const coachs = await getCoachsParEquipe(id);
     const interpretes = await getInterpretesParEquipe(id);
+
+    const nomEquipe = nom ?? ecole.nom;
 
     return html`
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="#">Accueil</a></li>
                 <li class="breadcrumb-item"><a href="#/equipes">Équipes</a></li>
-                <li class="breadcrumb-item active" aria-current="page">${equipe.nom ?? equipe.ecole.nom}</li>
+                <li class="breadcrumb-item active" aria-current="page">${nomEquipe}</li>
             </ol>
         </nav>
 
-        <h1>${equipe.nom ?? equipe.ecole.nom}</h1>
-        <p>Équipe ${equipe.is_juv ? "juvénile" : "cadette"}</p>
+        <h1>${nomEquipe}</h1>
+        <p>Équipe ${is_juv ? "juvénile" : "cadette"}</p>
         ${coachs.length > 0 ? html`
             <section>
                 <h2>Coach${coachs.length > 1 ? "s" : ""}</h2>
-                <div class="d-flex flex-wrap justify-content-between row-gap-3">
-                    ${coachs.map((coach) => html`
-                        <div class="card" style="width: 18rem;">
-                            ${photoCard(`coach/${coach.id}.jpg`, `${coach.prenom} ${coach.nom}`, 275)}
-                            <div class="card-body">
-                                <h5 class="card-title">${coach.prenom} ${coach.nom}</h5>
-                                <a href="#/coach/${coach.id}" class="btn btn-primary">Voir</a>
-                            </div>
-                        </div>
-                    `)}
+                <div class="d-flex flex-wrap gap-3">
+                    ${coachs.map((coach) => coachCard(coach))}
                 </div>
             </section>
         ` : ''}
         ${interpretes.length > 0 ? html`
             <section>
                 <h2>Interprète${interpretes.length > 1 ? "s" : ""}</h2>
-                <ul class="list-group">
-                ${interpretes.map((interprete) => html`<li class="list-group-item">${lienInterprete(interprete)}</li>`)}
-                </ul>
+                <div class="d-flex flex-wrap gap-3">
+                    ${interpretes.map((interprete) => interpreteCard(interprete))}
+                </div>
             </section>
         ` : ''}
         ${lienMain()}

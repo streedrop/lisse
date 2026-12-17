@@ -10,6 +10,8 @@ import { pageCoachs } from './coach/coachs';
 import { pageCoach } from './coach/coach';
 import { pageInterpretes } from './interprete/interpretes';
 
+import { header } from './components/header';
+
 const routes = {
   '': pageMain,
   'ecoles': pageEcoles,
@@ -29,7 +31,12 @@ async function afficher() {
 
   if (hash !== location.hash) return;
 
-  render(html`<div class="container mt-4">${contenu}</div>`, app);
+  render(html`
+    ${header()}
+    <div class="container mt-4">
+      ${contenu}
+    </div>
+    `, app);
 }
 
 window.addEventListener('hashchange', afficher);

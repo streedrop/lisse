@@ -20,7 +20,7 @@ export const pageMain = () => html`
 
     <img src=${logo} alt="Logo" style="height: 200px; object-fit: contain;">
     
-    <h1>Gestionnaire LISSE</h1>
+    <h1>Répertoire LISSE</h1>
     <ul class="list-group">
         <li class="list-group-item">${lienEcoles()}</li>
         <li class="list-group-item">${lienEquipes()}</li>

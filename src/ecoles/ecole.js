@@ -15,7 +15,7 @@ export function lienEcole(ecole) {
 }
 
 export async function pageEcole(id){
-    const ecole = await getEcole(id);
+    const { nom, adresse } = await getEcole(id);
     const equipes = await getEquipesParEcole(id);
 
     return html`
@@ -23,15 +23,15 @@ export async function pageEcole(id){
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="#">Accueil</a></li>
                 <li class="breadcrumb-item"><a href="#/ecoles">Écoles</a></li>
-                <li class="breadcrumb-item active" aria-current="page">${ecole.nom}</li>
+                <li class="breadcrumb-item active" aria-current="page">${nom}</li>
             </ol>
         </nav>
 
-        <h1>${ecole.nom}</h1>
-        ${photo(`ecole/${ecole.id}.jpg`, ecole.nom, 400, 300)}
+        <h1>${nom}</h1>
+        ${photo(`ecole/${id}.jpg`, nom, 400, 300)}
         <h2>Équipes</h2>
         <ul class="list-group">
-        ${equipes.map((equipe) => html`<li class="list-group-item">${lienEquipe(equipe)}</li>`)}
+            ${equipes.map((equipe) => html`<li class="list-group-item">${lienEquipe(equipe)}</li>`)}
         </ul>
         ${lienMain()}
     `;

@@ -3,7 +3,7 @@ import { html } from 'lit-html';
 import { lienMain } from '../main/main';
 
 import { getInterpretes } from './api';
-import { lienInterprete } from './interprete';
+import { interpreteListItem } from './interpreteListItem';
 
 export const lienInterpretes = () => html`
     <a href="#/interpretes">Interprètes</a>
@@ -21,8 +21,8 @@ export async function pageInterpretes(){
         </nav>
 
         <h1>Interprètes de la LISSE</h1>
-        <ul class="list-group">
-        ${interpretes.map((interprete) => html`<li class="list-group-item">${lienInterprete(interprete)}</li>`)}
+        <ul class="list-group w-50">
+            ${interpretes.map((interprete) => interpreteListItem(interprete))}
         </ul>
         ${lienMain()}
     `;

@@ -4,7 +4,7 @@ import { lienMain } from '../main/main';
 
 import { getEquipes } from './api';
 
-import { lienEquipe } from './equipe';
+import { equipeListItem } from './equipeListItem';
 
 export const lienEquipes = () => html`
     <a href="#/equipes">Équipes</a>
@@ -22,9 +22,9 @@ export async function pageEquipes(){
         </nav>
         
         <h1>Équipes de la LISSE</h1>
-        <ul class="list-group">
-        ${equipes.map((equipe) => html`<li class="list-group-item">${lienEquipe(equipe)}</li>`)}
-        </ul>
+        <div class="list-group w-50">
+            ${equipes.map((equipe) => equipeListItem(equipe))}
+        </div>
         ${lienMain()}
     `;
 }
