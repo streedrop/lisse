@@ -1,11 +1,13 @@
 import { html } from 'lit-html';
 
-import { lienMain } from '../main/main';
-
 import { getEquipes } from './api';
 
 import { equipeListItem } from './equipeListItem';
 import { equipeCard } from './equipeCard';
+
+import { listWithViewToggle } from '../components/listWithViewToggle';
+
+import { lienMain } from '../main/main';
 
 export const lienEquipes = () => html`
     <a href="#/equipes">Équipes</a>
@@ -23,13 +25,14 @@ export async function pageEquipes(){
         </nav>
         
         <h1>Équipes de la LISSE</h1>
-        <div class="list-group w-50">
-            ${equipes.map((equipe) => equipeListItem(equipe))}
-        </div>
 
-        <div class="d-flex flex-wrap gap-3">
-            ${equipes.map((equipe) => equipeCard(equipe))}
-        </div>
+        ${listWithViewToggle({
+            name: 'vue-equipes',
+            items: equipes,
+            listItem: equipeListItem,
+            cardItem: equipeCard,
+        })}
+
         ${lienMain()}
-    `;
+        `
 }

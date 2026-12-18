@@ -2,20 +2,19 @@ import { html } from 'lit-html';
 
 import { signOut } from '../security/auth';
 
+import { toggleGroup } from './toggleGroup';
+
 const root = document.documentElement;
 root.dataset.bsTheme = localStorage.getItem('theme') ?? 'light';
 
-function changerTheme(e) {
-    root.dataset.bsTheme = e.target.value;
-    localStorage.setItem('theme', e.target.value);
-}
+const THEMES = [
+    { value: 'light', icon: 'sun-fill',  label: 'Thème clair' },
+    { value: 'dark',  icon: 'moon-fill', label: 'Thème sombre' },
+];
 
-function themeOption(value) {
-    return html`
-    <input type="radio" class="btn-check" name="theme" id="theme-${value}"
-      value="${value}" ?checked=${root.dataset.bsTheme === value} @change=${changerTheme}>
-    <label class="btn btn-outline-secondary" for="theme-${value}"><i class="bi bi-${value == "light" ? "sun" : "moon"}-fill"></i></label>
-  `;
+function changerTheme(value) {
+    root.dataset.bsTheme = value;
+    localStorage.setItem('theme', value);
 }
 
 function navLink(href, label, route) {
@@ -55,10 +54,13 @@ export function header(state) {
                         </div>` : ''
                     }
                     <div class="navbar-nav gap-3">
-                        <div class="btn-group" role="group" aria-label="Thème">
-                            ${themeOption('light')}
-                            ${themeOption('dark')}
-                        </div>
+                        ${toggleGroup({
+                            name: 'theme',
+                            label: 'Thème',
+                            options: THEMES,
+                            selected: root.dataset.bsTheme,
+                            onChange: changerTheme,
+                        })}
                         ${state == 'done' ? html`<a class="nav-link" href="#" @click=${() => signOut()}>Déconnexion</a>` : ''}
                     </div>
                 </div>
