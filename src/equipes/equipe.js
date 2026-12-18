@@ -36,16 +36,16 @@ export async function pageEquipe(id){
         <p>Équipe ${is_juv ? "juvénile" : "cadette"}</p>
         ${photo(publicUrl(`equipe/${id}.jpg`), `${nom}`, 400, 400)}
         ${coachs.length > 0 ? html`
-            <section>
+            <section id="coachs">
                 <h2>Coach${coachs.length > 1 ? "s" : ""}</h2>
                 <div class="d-flex flex-wrap gap-3">
-                    ${coachs.map((coach) => coachCard(coach))}
+                    ${coachs.map((coach) => coachCard(coach, true))}
                 </div>
             </section>
         ` : ''}
         ${interpretes.length > 0 ? html`
-            <section>
-                <h2 id="interpretes">Interprète${interpretes.length > 1 ? "s" : ""}</h2>
+            <section id="interpretes">
+                <h2>Interprète${interpretes.length > 1 ? "s" : ""}</h2>
                 <div class="d-flex flex-wrap gap-3">
                     ${interpretes.map((interprete) => interpreteCard(interprete))}
                 </div>

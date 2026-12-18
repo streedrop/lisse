@@ -16,7 +16,6 @@ import { pageEcole } from './ecoles/ecole';
 import { pageEquipes } from './equipes/equipes';
 import { pageEquipe } from './equipes/equipe';
 import { pageCoachs } from './coach/coachs';
-import { pageCoach } from './coach/coach';
 import { pageInterpretes } from './interprete/interpretes';
 
 import { header } from './components/header';
@@ -32,7 +31,6 @@ const routes = {
   'equipes': pageEquipes,
   'equipe': pageEquipe,
   'coachs': pageCoachs,
-  'coach': pageCoach,
   'interpretes': pageInterpretes,
 };
 
