@@ -21,7 +21,7 @@ export async function pageEcoles(){
             </ol>
         </nav>
 
-        <h1>Écoles de la LISSE</h1>
+        <h1>Écoles</h1>
         <div class="d-flex flex-wrap justify-content-between row-gap-3">
             ${ecoles.map((ecole) => ecoleCard(ecole))}
         </div>

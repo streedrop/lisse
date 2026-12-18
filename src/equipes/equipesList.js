@@ -5,7 +5,6 @@ import { equipeCard } from './equipeCard';
 
 import { listWithViewToggle } from '../components/listWithViewToggle';
 
-
 export function equipesList(equipes){
     const parSaison = Object.groupBy(equipes, (e) => e.annee_saison);
     const saisons = Object.keys(parSaison).sort().reverse();

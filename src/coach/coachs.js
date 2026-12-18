@@ -20,7 +20,7 @@ export async function pageCoachs(saison){
             </ol>
         </nav>
 
-        <h1>Coachs de la LISSE</h1>
+        <h1>Coachs</h1>
 
         ${coachsList(coachs)}
 

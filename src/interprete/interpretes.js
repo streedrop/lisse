@@ -22,7 +22,7 @@ export async function pageInterpretes(saison){
             </ol>
         </nav>
 
-        <h1>Interprètes de la LISSE</h1>
+        <h1>Interprètes</h1>
 
 
         ${interpretesList(interpretes)}

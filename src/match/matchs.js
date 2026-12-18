@@ -21,7 +21,7 @@ export async function pageMatchs(saison){
             </ol>
         </nav>
 
-        <h1>Matchs de la LISSE</h1>
+        <h1>Matchs</h1>
         <div class="list-group w-50">
             ${matchs.map((match) => matchListItem(match))}
         </div>

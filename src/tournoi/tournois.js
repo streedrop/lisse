@@ -21,10 +21,10 @@ export async function pageTournois(saison){
             </ol>
         </nav>
 
-        <h1>Tournois de la LISSE</h1>
         <div class="d-flex flex-wrap gap-3">
             ${tournois.map((tournoi) => tournoiCard(tournoi))}
         </div>
+        <h1>Tournois</h1>
         ${lienMain()}
     `;
 }

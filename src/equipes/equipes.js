@@ -21,7 +21,7 @@ export async function pageEquipes(saison){
             </ol>
         </nav>
         
-        <h1>Équipes de la LISSE</h1>
+        <h1>Équipes</h1>
 
         ${equipesList(equipes)}
 
