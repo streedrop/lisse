@@ -5,3 +5,10 @@ export function formatDate(iso) {
     return new Intl.DateTimeFormat('fr-CA', { dateStyle: 'long' })
         .format(new Date(y, m - 1, d));
 }
+
+export function formatTime(valeur) {
+    if (!valeur) return '';
+
+    const [h, m] = valeur.split(":");
+    return `${parseInt(h, 10)}h${m}`;
+}
