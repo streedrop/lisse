@@ -4,13 +4,6 @@ import { lienMain } from '../main/main';
 
 import { getMatch } from './api';
 
-export function lienMatch(match) {
-    const { id, equipe1, equipe2 } = match;
-    return html`
-        <a href="#/match/${id}">${equipe1.nom} vs ${equipe2.nom}</a>
-    `;
-}
-
 function resultat(equipe1, equipe2, s1, s2) {
     if (s1 == null || s2 == null) return ''; // match pas encore joué
 

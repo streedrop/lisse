@@ -7,12 +7,6 @@ import { getEcole } from './api';
 import { getEquipesParEcole } from '../equipes/api';
 import { equipesList } from '../equipes/equipesList';
 
-export function lienEcole(ecole) {
-    return html`
-        <a href="#/ecole/${ecole.id}">${ecole.nom}</a>
-    `;
-}
-
 export async function pageEcole(id){
     const { nom, adresse } = await getEcole(id);
     const equipes = await getEquipesParEcole(id);

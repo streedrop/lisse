@@ -8,13 +8,6 @@ import { formatDate } from '../helpers/date';
 import { getMatchsParTournoi } from '../match/api';
 import { matchListItem } from '../match/matchListItem';
 
-export function lienTournoi(tournoi) {
-    const { id, date } = tournoi;
-    return html`
-        <a href="#/tournoi/${id}">Tournoi du ${formatDate(date)}</a>
-    `;
-}
-
 export async function pageTournoi(id){
     const { date, ecole_hote } = await getTournoi(id);
     const matchs = await getMatchsParTournoi(id);

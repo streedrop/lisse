@@ -10,12 +10,6 @@ import { getCoachsParEquipe } from '../coach/api';
 import { coachCard } from '../coach/coachCard';
 import { photo, publicUrl } from '../photo';
 
-export function lienEquipe(equipe) {
-    return html`
-        <a href="#/equipe/${equipe.id}">${equipe?.nom ?? equipe.ecole.nom} (${equipe.is_juv ? "Juvénile" : "Cadet"})</a>
-    `;
-}
-
 export async function pageEquipe(id){
     const { ecole, nom, is_juv, annee_saison } = await getEquipe(id);
     const coachs = await getCoachsParEquipe(id);
