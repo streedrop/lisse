@@ -1,0 +1,47 @@
+import { supabase } from '../supabase';
+
+export async function getMatchs(saison) {
+  let query = supabase
+  .from('match')
+  .select(`
+    *,
+    tournoi!inner(annee_saison),
+    equipe1:equipe!id_equipe1(nom),
+    equipe2:equipe!id_equipe2(nom)
+  `)
+  .order('heure_debut');
+  
+  if (saison) query = query.eq('tournoi.annee_saison', saison);
+
+  const { data, error } = await query;
+  if (error) throw error;
+  return data;
+}
+
+export async function getMatch(id) {
+  const { data, error } = await supabase
+  .from('match')
+  .select(`
+    *,
+    equipe1:equipe!id_equipe1(nom),
+    equipe2:equipe!id_equipe2(nom)
+  `)
+  .eq('id', id)
+  .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function getMatchsParTournoi(id) {
+  const { data, error } = await supabase
+  .from('match')  
+  .select(`
+    *,
+    equipe1:equipe!id_equipe1(nom),
+    equipe2:equipe!id_equipe2(nom)
+  `)
+  .eq('id_tournoi', id)
+  .order('heure_debut');
+  if (error) throw error;
+  return data;
+}

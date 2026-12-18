@@ -19,6 +19,8 @@ import { pageCoachs } from './coach/coachs';
 import { pageInterpretes } from './interprete/interpretes';
 import { pageTournois } from './tournoi/tournois';
 import { pageTournoi } from './tournoi/tournoi';
+import { pageMatchs } from './match/matchs';
+import { pageMatch } from './match/match';
 
 import { header } from './components/header';
 
@@ -34,7 +36,9 @@ const routes = {
   'coachs': pageCoachs,
   'interpretes': pageInterpretes,
   'tournois' : pageTournois,
-  'tournoi' : pageTournoi
+  'tournoi' : pageTournoi,
+  'matchs' : pageMatchs,
+  'match' : pageMatch
 };
 
 let lastRenderId = 0;

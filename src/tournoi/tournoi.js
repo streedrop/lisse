@@ -5,6 +5,8 @@ import { lienMain } from '../main/main';
 import { getTournoi } from './api';
 
 import { formatDate } from '../helpers/date';
+import { getMatchsParTournoi } from '../match/api';
+import { matchListItem } from '../match/matchListItem';
 
 export function lienTournoi(tournoi) {
     return html`
@@ -14,6 +16,7 @@ export function lienTournoi(tournoi) {
 
 export async function pageTournoi(id){
     const { date, ecole_hote } = await getTournoi(id);
+    const matchs = await getMatchsParTournoi(id);
 
     return html`
         <nav aria-label="breadcrumb">
@@ -26,6 +29,9 @@ export async function pageTournoi(id){
 
         <h1>Tournoi du ${formatDate(date)}</h1>
         <p>${ecole_hote.nom}</p>
+        <div class="list-group w-50">
+            ${matchs.map((match) => matchListItem(match))}
+        </div>
         ${lienMain()}
     `;
 }

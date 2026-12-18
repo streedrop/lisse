@@ -8,7 +8,7 @@ export function interpretesList(interpretes){
     
     return saisons.map((saison) => html`
         <section class="mb-3">
-            <h3>Saison ${saison}</h2>
+            <h3>Saison ${saison}</h3>
             <div class="list-group w-50">
                 ${parSaison[saison].map((interprete) => interpreteListItem(interprete))}
             </div>
