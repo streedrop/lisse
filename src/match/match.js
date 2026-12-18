@@ -5,8 +5,9 @@ import { lienMain } from '../main/main';
 import { getMatch } from './api';
 
 export function lienMatch(match) {
+    const { id, equipe1, equipe2 } = match;
     return html`
-        <a href="#/match/${match.id}">Match du ${match.date}</a>
+        <a href="#/match/${id}">${equipe1.nom} vs ${equipe2.nom}</a>
     `;
 }
 
@@ -22,6 +23,7 @@ function resultat(equipe1, equipe2, s1, s2) {
 }
 
 export async function pageMatch(id){
+    //TODO: Utiliser heure_debut
     const { equipe1, equipe2, heure_debut, score_equipe1, score_equipe2 } = await getMatch(id);
     const resultat_texte = resultat(equipe1, equipe2, score_equipe1, score_equipe2);
 

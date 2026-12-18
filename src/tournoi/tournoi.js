@@ -9,8 +9,9 @@ import { getMatchsParTournoi } from '../match/api';
 import { matchListItem } from '../match/matchListItem';
 
 export function lienTournoi(tournoi) {
+    const { id, date } = tournoi;
     return html`
-        <a href="#/tournoi/${tournoi.id}">Tournoi du ${tournoi.date}</a>
+        <a href="#/tournoi/${id}">Tournoi du ${formatDate(date)}</a>
     `;
 }
 
