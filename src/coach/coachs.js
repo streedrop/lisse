@@ -2,19 +2,15 @@ import { html } from 'lit-html';
 
 import { getCoachs } from './api';
 
-import { coachCard } from './coachCard';
-import { coachListItem } from './coachListItem';
-
-import { listWithViewToggle } from '../components/listWithViewToggle';
-
 import { lienMain } from '../main/main';
+import { coachsList } from './coachsList';
 
-export const lienCoachs = () => html`
-    <a href="#/coachs">Coachs</a>
+export const lienCoachs = (saison) => html`
+    <a href="#/coachs/${saison ?? ''}">Coachs</a>
 `;
 
-export async function pageCoachs(){
-    const coachs = await getCoachs();
+export async function pageCoachs(saison){
+    const coachs = await getCoachs(saison);
 
     return html`
         <nav aria-label="breadcrumb">
@@ -26,12 +22,7 @@ export async function pageCoachs(){
 
         <h1>Coachs de la LISSE</h1>
 
-        ${listWithViewToggle({
-            name: 'vue-coachs',
-            items: coachs,
-            listItem: coachListItem,
-            cardItem: coachCard,
-        })}
+        ${coachsList(coachs)}
 
         ${lienMain()}
     `;

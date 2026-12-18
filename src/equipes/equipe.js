@@ -17,7 +17,7 @@ export function lienEquipe(equipe) {
 }
 
 export async function pageEquipe(id){
-    const { ecole, nom, is_juv } = await getEquipe(id);
+    const { ecole, nom, is_juv, annee_saison } = await getEquipe(id);
     const coachs = await getCoachsParEquipe(id);
     const interpretes = await getInterpretesParEquipe(id);
 
@@ -33,7 +33,7 @@ export async function pageEquipe(id){
         </nav>
 
         <h1>${nomEquipe}</h1>
-        <p>Équipe ${is_juv ? "juvénile" : "cadette"}</p>
+        <p>Équipe ${is_juv ? "juvénile" : "cadette"} de la saison ${annee_saison}</p>
         ${photo(publicUrl(`equipe/${id}.jpg`), `${nom}`, 400, 400)}
         ${coachs.length > 0 ? html`
             <section id="coachs">

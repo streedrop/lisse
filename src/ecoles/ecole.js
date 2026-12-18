@@ -5,8 +5,7 @@ import { lienMain } from '../main/main';
 
 import { getEcole } from './api';
 import { getEquipesParEcole } from '../equipes/api';
-
-import { equipeCard } from '../equipes/equipeCard';
+import { equipesList } from '../equipes/equipesList';
 
 export function lienEcole(ecole) {
     return html`
@@ -30,9 +29,7 @@ export async function pageEcole(id){
         <h1>${nom}</h1>
         ${photo(publicUrl(`ecole/${id}.jpg`), nom, 400, 300)}
         <h2>Équipes</h2>
-        <div class="d-flex flex-wrap gap-3">
-            ${equipes.map((equipe) => equipeCard(equipe))}
-        </div>
+            ${equipesList(equipes)}
         ${lienMain()}
     `;
 }

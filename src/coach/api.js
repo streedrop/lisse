@@ -2,8 +2,12 @@ import { privateUrl, addPrivatePhotoUrls } from "../photo";
 
 import { supabase } from '../supabase';
 
-export async function getCoachs() {
-  const { data, error } = await supabase.from('coach').select('*, equipe(nom)').order('prenom');
+export async function getCoachs(saison) {
+  let query = supabase.from('coach').select('*, equipe!inner(nom, annee_saison)').order('prenom');
+
+  if (saison) query = query.eq('equipe.annee_saison', saison);
+
+  const { data, error } = await query;
   if (error) throw error;
   return await addPrivatePhotoUrls(data, 'coach');
 }

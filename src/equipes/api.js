@@ -1,7 +1,15 @@
 import { supabase } from '../supabase';
 
-export async function getEquipes() {
-  const { data, error } = await supabase.from('equipe').select('*, ecole(nom)').order('is_juv', { ascending: false }).order('nom');
+export async function getEquipes(saison) {
+  let query = supabase
+    .from('equipe')
+    .select('*, ecole(nom)')
+    .order('is_juv', { ascending: false })
+    .order('nom');
+
+  if (saison) query = query.eq('annee_saison', saison);
+  
+  const { data, error } = await query;
   if (error) throw error;
   return data;
 }

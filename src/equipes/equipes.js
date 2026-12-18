@@ -2,19 +2,16 @@ import { html } from 'lit-html';
 
 import { getEquipes } from './api';
 
-import { equipeListItem } from './equipeListItem';
-import { equipeCard } from './equipeCard';
-
-import { listWithViewToggle } from '../components/listWithViewToggle';
+import { equipesList } from './equipesList';
 
 import { lienMain } from '../main/main';
 
-export const lienEquipes = () => html`
-    <a href="#/equipes">Équipes</a>
+export const lienEquipes = (saison) => html`
+    <a href="#/equipes/${saison ?? ''}">Équipes</a>
 `;
 
-export async function pageEquipes(){
-    const equipes = await getEquipes();
+export async function pageEquipes(saison){
+    const equipes = await getEquipes(saison);
 
     return html`
         <nav aria-label="breadcrumb">
@@ -26,12 +23,7 @@ export async function pageEquipes(){
         
         <h1>Équipes de la LISSE</h1>
 
-        ${listWithViewToggle({
-            name: 'vue-equipes',
-            items: equipes,
-            listItem: equipeListItem,
-            cardItem: equipeCard,
-        })}
+        ${equipesList(equipes)}
 
         ${lienMain()}
         `

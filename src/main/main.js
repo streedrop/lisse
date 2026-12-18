@@ -23,8 +23,11 @@ export const pageMain = () => html`
     <h1>Répertoire LISSE</h1>
     <ul class="list-group">
         <li class="list-group-item">${lienEcoles()}</li>
-        <li class="list-group-item">${lienEquipes()}</li>
-        <li class="list-group-item">${lienCoachs()}</li>
-        <li class="list-group-item">${lienInterpretes()}</li>
+    </ul>
+    <h2>Saison 2027</h2>
+    <ul class="list-group">
+        <li class="list-group-item">${lienEquipes(2027)}</li>
+        <li class="list-group-item">${lienCoachs(2027)}</li>
+        <li class="list-group-item">${lienInterpretes(2027)}</li>
     </ul>
 `;

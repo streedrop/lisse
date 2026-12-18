@@ -40,7 +40,7 @@ async function show() {
   const renderId = ++lastRenderId;
 
   // Retrieve required params from URL
-  const [, requestedName = '', id, section] = location.hash.split('/');
+  const [, requestedName = '', idOuSaison, section] = location.hash.split('/');
 
   // Login guard
   const { name, state } = await guard(requestedName);
@@ -48,7 +48,7 @@ async function show() {
   // Access requested page or default to main
   if (!(name in routes)) console.log(`Route not found: ${name}`);
   const page = routes[name] ?? pageMain;
-  const content = await page(id);
+  const content = await page(idOuSaison);
 
   // A newer render started while this one was loading: drop this one
   if (renderId !== lastRenderId) return;

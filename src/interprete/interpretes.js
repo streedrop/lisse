@@ -3,14 +3,16 @@ import { html } from 'lit-html';
 import { lienMain } from '../main/main';
 
 import { getInterpretes } from './api';
-import { interpreteListItem } from './interpreteListItem';
 
-export const lienInterpretes = () => html`
-    <a href="#/interpretes">Interprètes</a>
+import { interpretesList } from './interpretesList';
+
+export const lienInterpretes = (saison) => html`
+    <a href="#/interpretes/${saison ?? ''}">Interprètes</a>
 `;
 
-export async function pageInterpretes(){
-    const interpretes = await getInterpretes();
+
+export async function pageInterpretes(saison){
+    const interpretes = await getInterpretes(saison);
 
     return html`
         <nav aria-label="breadcrumb">
@@ -21,9 +23,9 @@ export async function pageInterpretes(){
         </nav>
 
         <h1>Interprètes de la LISSE</h1>
-        <div class="list-group w-50">
-            ${interpretes.map((interprete) => interpreteListItem(interprete))}
-        </div>
+
+
+        ${interpretesList(interpretes)}
         ${lienMain()}
     `;
 }
