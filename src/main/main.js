@@ -6,6 +6,7 @@ import { lienEcoles } from '../ecoles/ecoles';
 import { lienEquipes } from '../equipes/equipes';
 import { lienCoachs } from '../coach/coachs';
 import { lienInterpretes } from '../interprete/interpretes';
+import { lienTournois } from '../tournoi/tournois';
 
 export const lienMain = () => html`
     <a href="#/">Retourner à l'accueil</a>
@@ -29,5 +30,6 @@ export const pageMain = () => html`
         <li class="list-group-item">${lienEquipes(2027)}</li>
         <li class="list-group-item">${lienCoachs(2027)}</li>
         <li class="list-group-item">${lienInterpretes(2027)}</li>
+        <li class="list-group-item">${lienTournois(2027)}</li>
     </ul>
 `;
