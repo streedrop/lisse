@@ -19,28 +19,20 @@ const saveMode = (name, mode) => {
     try { localStorage.setItem(name, mode); } catch {}
 };
 
-const listView = (items, listItem) => html`
-    <div class="list-group w-50">
-        ${items.map((i) => listItem(i))}
-    </div>
-`;
+// Rendu d'UNE liste selon le mode (fonction pure, pas d'état)
+export function itemsView({ mode, items, listItem, cardItem }) {
+    return mode === 'card'
+        ? html`<div class="d-flex flex-wrap gap-3">${items.map((i) => cardItem(i))}</div>`
+        : html`<div class="list-group w-50">${items.map((i) => listItem(i))}</div>`;
+}
 
-const cardView = (items, cardItem) => html`
-    <div class="d-flex flex-wrap gap-3">
-        ${items.map((i) => cardItem(i))}
-    </div>
-`;
-
-export function listWithViewToggle({ name, items, listItem, cardItem }) {
-    const views = {
-        list: () => listView(items, listItem),
-        card: () => cardView(items, cardItem),
-    };
-    const container = document.createElement('div'); // only this part gets redrawn
+// Un seul sélecteur + tout le contenu de la page qui en dépend
+export function withViewToggle({ name, content }) {
+    const container = document.createElement('div'); // seule cette partie est redessinée
 
     const draw = (mode) => {
         saveMode(name, mode);
-        render(views[mode](), container);
+        render(content(mode), container);
     };
 
     const initialMode = loadMode(name);
