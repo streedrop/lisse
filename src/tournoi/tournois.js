@@ -4,7 +4,7 @@ import { lienMain } from '../main/main';
 
 import { getTournois } from './api';
 
-import { tournoiCard } from './tournoiCard';
+import { tournoisList } from './tournoisList';
 
 export const lienTournois = (saison) => html`
     <a href="#/tournois/${saison ?? ''}">Tournois</a>
@@ -21,10 +21,10 @@ export async function pageTournois(saison){
             </ol>
         </nav>
 
-        <div class="d-flex flex-wrap gap-3">
-            ${tournois.map((tournoi) => tournoiCard(tournoi))}
-        </div>
         <h1>Tournois</h1>
+
+        ${tournoisList(tournois)}
+
         ${lienMain()}
     `;
 }
