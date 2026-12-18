@@ -1,7 +1,6 @@
 import { privateUrl, addPrivatePhotoUrls } from "../photo";
-import { getSupabase } from "../supabase";
 
-const supabase = await getSupabase();
+import { supabase } from '../supabase';
 
 export async function getCoachs() {
   const { data, error } = await supabase.from('coach').select('*, equipe(nom)').order('prenom');

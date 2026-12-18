@@ -3,9 +3,7 @@ import { keyed } from 'lit-html/directives/keyed.js';
 
 import DEFAULT_PHOTO from './assets/Logo_LISSE_couleur.png'
 
-import { getSupabase } from './supabase';
-
-const supabase = await getSupabase();
+import { supabase } from './supabase';
 
 // Spinner while photos are loading
 function resolved(e, reussi) {
@@ -35,7 +33,7 @@ export const photoCard = (url, alt, height = 200) => html`
 `;
 
 // Methods to access photos
-const ACCESS_DURATION = 3600; // seconds
+const ACCESS_DURATION = 300; // seconds (5 minutes)
 
 export function publicUrl(relativeUrl) {
   return supabase.storage.from('public_photos').getPublicUrl(relativeUrl).data.publicUrl;

@@ -1,6 +1,4 @@
-import { getSupabase } from "../supabase";
-
-const supabase = await getSupabase();
+import { supabase } from '../supabase';
 
 export async function getEquipes() {
   const { data, error } = await supabase.from('equipe').select('*, ecole(nom)').order('is_juv', { ascending: false }).order('nom');

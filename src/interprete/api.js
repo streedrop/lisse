@@ -1,6 +1,4 @@
-import { getSupabase } from "../supabase";
-
-const supabase = await getSupabase();
+import { supabase } from '../supabase';
 
 export async function getInterpretes() {
   const { data, error } = await supabase.from('interprete').select('*, equipe(nom)').order('prenom');

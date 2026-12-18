@@ -1,5 +1,7 @@
 import { html } from 'lit-html';
 
+import { signOut } from '../security/auth';
+
 const root = document.documentElement;
 root.dataset.bsTheme = localStorage.getItem('theme') ?? 'light';
 
@@ -26,7 +28,7 @@ function navLink(href, label, route) {
     `;
 }
 
-export function header() {
+export function header(state) {
     return html`
         <header>
             <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -40,19 +42,24 @@ export function header() {
                         <span class="navbar-toggler-icon"></span>
                     </button>
 
-                    <div class="collapse navbar-collapse" id="navbarNav">
-                        <div class="navbar-nav">
-                            ${navLink('#/', 'Accueil', '')}
-                            ${navLink('#/ecoles', 'Écoles', 'ecole')}
-                            ${navLink('#/equipes', 'Équipes', 'equipe')}
-                            ${navLink('#/coachs', 'Coachs', 'coach')}
-                            ${navLink('#/interpretes', 'Interprètes', 'interprete')}
+                    ${state == 'done' ?
+                    html`
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <div class="navbar-nav">
+                                ${navLink('#/', 'Accueil', '')}
+                                ${navLink('#/ecoles', 'Écoles', 'ecole')}
+                                ${navLink('#/equipes', 'Équipes', 'equipe')}
+                                ${navLink('#/coachs', 'Coachs', 'coach')}
+                                ${navLink('#/interpretes', 'Interprètes', 'interprete')}
+                            </div>
+                        </div>` : ''
+                    }
+                    <div class="navbar-nav gap-3">
+                        <div class="btn-group" role="group" aria-label="Thème">
+                            ${themeOption('light')}
+                            ${themeOption('dark')}
                         </div>
-                    </div>
-                    
-                    <div class="btn-group" role="group" aria-label="Thème">
-                        ${themeOption('light')}
-                        ${themeOption('dark')}
+                        ${state == 'done' ? html`<a class="nav-link" href="#" @click=${() => signOut()}>Déconnexion</a>` : ''}
                     </div>
                 </div>
             </nav>

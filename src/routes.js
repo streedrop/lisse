@@ -4,7 +4,13 @@ import 'bootstrap-icons/font/bootstrap-icons.min.css';
 
 import { html, render } from 'lit-html';
 
+import { onAuthChange } from './security/auth';
+import { guard } from './security/guard';
+import { pageMfaSetup } from './login/mfaSetup';
+import { pageMfaVerification } from './login/mfaVerification';
+
 import { pageMain } from './main/main';
+import { pageLogin } from './login/login';
 import { pageEcoles } from './ecoles/ecoles';
 import { pageEcole } from './ecoles/ecole';
 import { pageEquipes } from './equipes/equipes';
@@ -15,35 +21,50 @@ import { pageInterpretes } from './interprete/interpretes';
 
 import { header } from './components/header';
 
+
 const routes = {
   '': pageMain,
+  'connexion': pageLogin,
+  'mfa-enroll': pageMfaSetup,
+  'mfa-verify': pageMfaVerification,
   'ecoles': pageEcoles,
   'ecole': pageEcole,
   'equipes': pageEquipes,
   'equipe': pageEquipe,
   'coachs': pageCoachs,
-  'coach' : pageCoach,
-  'interpretes' : pageInterpretes
+  'coach': pageCoach,
+  'interpretes': pageInterpretes,
 };
 
-async function afficher() {
-  const hash = location.hash;
-  const [, nom = '', id, section] = hash.split('/'); // '#/equipe/4/interpretes' → ['#', 'equipe', '4', 'interpretes']
-  const page = routes[nom] ?? pageMain;
-  const contenu = await page(id);
+let lastRenderId = 0;
 
-  if (hash !== location.hash) return;
+async function show() {
+  const renderId = ++lastRenderId;
 
+  // Retrieve required params from URL
+  const [, requestedName = '', id, section] = location.hash.split('/');
+
+  // Login guard
+  const { name, state } = await guard(requestedName);
+
+  // Access requested page or default to main
+  if (!(name in routes)) console.log(`Route not found: ${name}`);
+  const page = routes[name] ?? pageMain;
+  const content = await page(id);
+
+  // A newer render started while this one was loading: drop this one
+  if (renderId !== lastRenderId) return;
+
+  // Render content
   render(html`
-    ${header()}
-    <div class="container mt-4">
-      ${contenu}
-    </div>
-    `, app);
+    ${header(state)}
+    <div class="container mt-4">${content}</div>
+  `, document.getElementById('app'));
 
-  if(section)
-    document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+  if (section) document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
 }
 
-window.addEventListener('hashchange', afficher);
-afficher();
+window.addEventListener('hashchange', show);
+window.addEventListener('auth-change', show);
+onAuthChange(show);
+show();
