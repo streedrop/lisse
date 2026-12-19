@@ -1,5 +1,7 @@
 import { html } from "lit-html";
 
+import { deleteImpro } from "./api";
+
 function resolveTheme(theme) {
     return theme ?? "(Sans thème)"
 }
@@ -23,7 +25,18 @@ function resolveNbInterpretes(nb_interpretes){
     return nb_interpretes ?? "Illimité"
 }
 
-export function improListItem(impro, improWinner) {
+export function improListItem(impro, improWinner, onChange) {
+    async function onDelete(id) {
+        if (!confirm('Supprimer cette impro ?')) return;
+        try {
+            await deleteImpro(id);
+            onChange(); 
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+
     const { id, numero, theme, categorie, duree, nb_interpretes, is_comparee, is_mixte } = impro;
 
     return html`
@@ -39,7 +52,12 @@ export function improListItem(impro, improWinner) {
                 <span class="col-3 text-secondary text-md-end"></span>
             </div>
             <div class="row">
-                <span class="col-12 fw-bold text-end">${improWinner}</span>
+                <div class="col-3 align-self-end">
+                    <button type="button" class="btn btn-outline-danger" aria-label="Supprimer l'impro" @click=${() => onDelete(id)}>
+                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <span class="col-9 fw-bold text-end">${improWinner}</span>
             </div>
         </div>
     `;

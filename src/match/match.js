@@ -1,4 +1,4 @@
-import { html } from 'lit-html';
+import { html, render } from 'lit-html';
 
 import { lienMain } from '../main/main';
 
@@ -28,13 +28,29 @@ function resultat(score, equipe1, equipe2) {
     return `Victoire de ${scoreGagnant} à ${scorePerdant} pour ${gagnant.nom}`;
 }
 
-export async function pageMatch(id){
-    //TODO: Utiliser heure_debut
-    const { equipe1, equipe2, heure_debut } = await getMatch(id);
-    const impros = await getImprosParMatch(id);
+export async function pageMatch(id) {
+    const { equipe1, equipe2 } = await getMatch(id);
 
-    const score = resolveScore(impros);
-    const resultat_texte = resultat(score, equipe1, equipe2);
+    const container = document.createElement('div'); // seule cette partie est redessinée
+
+    const contenu = (impros) => {
+        const score = resolveScore(impros);
+        const resultat_texte = resultat(score, equipe1, equipe2);
+
+        return html`
+            <h1>${score.s1} : ${score.s2}</h1>
+            ${resultat_texte ? html`<p>${resultat_texte}</p>` : ''}
+
+            ${improsList(impros, equipe1.nom, equipe2.nom, id, refresh)}
+        `;
+    };
+
+    const refresh = async () => {
+        const impros = await getImprosParMatch(id);
+        render(contenu(impros), container);
+    };
+
+    await refresh();
 
     return html`
         <nav aria-label="breadcrumb">
@@ -46,11 +62,9 @@ export async function pageMatch(id){
         </nav>
 
         <h1>${equipe1.nom} vs ${equipe2.nom}</h1>
-        <h1>${score.s1} : ${score.s2}</h1>
-        ${resultat_texte ? html`<p>${resultat_texte}</p>` : ''}
 
-        ${improsList(impros, equipe1.nom, equipe2.nom)}
-        
+        ${container}
+
         ${lienMain()}
     `;
 }
