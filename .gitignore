@@ -1,4 +1,5 @@
 .env
+database
 # Logs
 logs
 *.log

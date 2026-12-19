@@ -9,7 +9,7 @@ import { getMatchsParTournoi } from '../match/api';
 import { matchListItem } from '../match/matchListItem';
 
 export async function pageTournoi(id){
-    const { date, ecole_hote } = await getTournoi(id);
+    const { numero, date, ecole_hote } = await getTournoi(id);
     const matchs = await getMatchsParTournoi(id);
 
     return html`
@@ -17,12 +17,13 @@ export async function pageTournoi(id){
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="#">Accueil</a></li>
                 <li class="breadcrumb-item"><a href="#/tournois">Tournois</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Tournoi du ${formatDate(date)}</li>
+                <li class="breadcrumb-item active" aria-current="page">Tournoi ${numero}</li>
             </ol>
         </nav>
 
-        <h1>Tournoi du ${formatDate(date)}</h1>
-        <p>${ecole_hote.nom}</p>
+        <h1>Tournoi ${numero}</h1>
+        <p>${formatDate(date)}</p>
+        <p>${ecole_hote?.nom}</p>
         <div class="list-group w-50">
             ${matchs.map((match) => matchListItem(match))}
         </div>

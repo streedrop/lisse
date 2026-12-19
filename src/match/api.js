@@ -45,3 +45,15 @@ export async function getMatchsParTournoi(id) {
   if (error) throw error;
   return data;
 }
+
+export async function updateStatutMatch(id, statut) {
+  const { data, error } = await supabase
+    .from('match')
+    .update({ statut })
+    .eq('id', id)
+    .select('id, statut');
+
+  if (error) throw error;
+  if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
+  return data[0];
+}
