@@ -1,6 +1,7 @@
 import { html } from "lit-html";
 
 import { deleteImpro } from "./api";
+import { adminOnly } from "../components/adminOnly";
 
 function resolveTheme(theme) {
     return theme ?? "(Sans thème)"
@@ -53,9 +54,13 @@ export function improListItem(impro, improWinner, onChange) {
             </div>
             <div class="row">
                 <div class="col-3 align-self-end">
-                    <button type="button" class="btn btn-outline-danger" aria-label="Supprimer l'impro" @click=${() => onDelete(id)}>
-                        <i class="bi bi-trash3" aria-hidden="true"></i>
-                    </button>
+                    ${adminOnly(
+                        html`
+                        <button type="button" class="btn btn-outline-danger" aria-label="Supprimer l'impro" @click=${() => onDelete(id)}>
+                            <i class="bi bi-trash3" aria-hidden="true"></i>
+                        </button>
+                        `
+                    )}
                 </div>
                 <span class="col-9 fw-bold text-end">${improWinner}</span>
             </div>

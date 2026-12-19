@@ -1,5 +1,6 @@
 import { supabase } from '../supabase'
 import { getRequiredMfaStep } from './mfa'
+import { ensureRole, clearRole } from './role'
 
 const MFA_ENABLED = import.meta.env.VITE_MFA_ENABLED !== 'false'
 
@@ -16,13 +17,19 @@ export async function signOut() {
 // Decides which screen to show right now
 export async function getCurrentState() {
   const { data: { session } } = await supabase.auth.getSession()
-  if (!session) return 'connexion'
 
-  if (!MFA_ENABLED) return 'done'
+  if (!session) { 
+    clearRole(); 
+    return 'connexion' 
+  }
 
-  const step = await getRequiredMfaStep()
-  if (step === 'enroll') return 'mfa-enroll'
-  if (step === 'verify') return 'mfa-verify'
+  if (MFA_ENABLED) {
+    const step = await getRequiredMfaStep()
+    if (step === 'enroll') return 'mfa-enroll'
+    if (step === 'verify') return 'mfa-verify'
+  }
+
+  await ensureRole(session)
   return 'done'
 }
 
