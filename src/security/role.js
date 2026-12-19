@@ -1,6 +1,7 @@
 import { supabase } from '../supabase'
 
 const ADMIN_ROLE = 'ADMIN'
+const STAFF_ROLE = 'STAFF'
 
 let role = null
 let roleLoadedFor = null // User ID qui correspond rôle loadé
@@ -24,3 +25,5 @@ export function clearRole() {
 }
 
 export const isAdmin = () => role === ADMIN_ROLE
+
+export const isStaff = () => role === STAFF_ROLE || isAdmin()

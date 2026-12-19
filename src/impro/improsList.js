@@ -3,7 +3,7 @@ import { html } from "lit-html";
 import { improListItem } from "./improListItem";
 
 import { improForm } from '../impro/improForm';
-import { adminOnly } from "../components/adminOnly";
+import { staffOnly } from "../components/staffOnly";
 
 function resolveImproWinner({ point_equipe1: p1, point_equipe2: p2 }, equipe1, equipe2) {
     if (!p1 && !p2) return 'Aucun point';
@@ -22,6 +22,6 @@ export function improsList(impros, equipe1, equipe2, id_match, onChange){
             ${impros.map((impro) => improListItem(impro, resolveImproWinner(impro, equipe1, equipe2), onChange))}
         </div>
 
-        ${adminOnly(improForm(equipe1, equipe2, id_match, impros.length + 1, onChange))}
+        ${staffOnly(improForm(equipe1, equipe2, id_match, impros.length + 1, onChange))}
     `
 }
