@@ -35,8 +35,9 @@ export const photoCard = (url, alt, height = 200) => html`
 // Methods to access photos
 const ACCESS_DURATION = 300; // seconds (5 minutes)
 
-export function publicUrl(relativeUrl) {
-  return supabase.storage.from('public_photos').getPublicUrl(relativeUrl).data.publicUrl;
+export function publicUrl(folder, relativeUrl) {
+  if(!relativeUrl) return DEFAULT_PHOTO
+  return supabase.storage.from('public_photos').getPublicUrl(`${folder}/${relativeUrl}`).data.publicUrl;
 }
 
 export async function privateUrl(relativeUrl) {
@@ -53,21 +54,34 @@ export async function privateUrl(relativeUrl) {
   return data.signedUrl;
 }
 
+/**
+ * Ajoute un attribut photoUrl: [lien] à chaque objet du tableau.
+ * 
+ * @param {Array} entities - Entités auxquelles ajouter leurs photos respectives. 
+ * @param {string} folder - Nom du fichier (souvent le nom de l'entité) pour savoir où chercher les photos.
+ * @returns 
+ */
 export async function addPrivatePhotoUrls(entities, folder) {
+  // Retour anticipé si 0 entités
   if (entities.length === 0) return entities;
 
-  const paths = entities.map((e) => `${folder}/${e.id}.jpg`);
+  const paths = entities.filter((e) => e.photo).map((e) => `${folder}/${e.photo}`);
 
+  // Retour anticipé si aucune entité n'a de photo
+  if (paths.length === 0) return entities.map((e) => ({...e, photoUrl: null}));
+
+  // Créer des URLs temporaire aux photos accédées
   const { data: urls, error } = await supabase.storage
     .from('private_photos')
     .createSignedUrls(paths, ACCESS_DURATION);
 
   if (error) console.warn('Photos inaccessibles :', error.message);
 
+  // Pour le retour, conserver seulement les attributs du path de base et l'URL généré
   const urlByPath = new Map(urls?.map((u) => [u.path, u.signedUrl]));
 
   return entities.map((e) => ({
     ...e,
-    photoUrl: urlByPath.get(`${folder}/${e.id}.jpg`) ?? null,
+    photoUrl: urlByPath.get(`${folder}/${e.photo}`) ?? null,
   }));
 }

@@ -21,7 +21,7 @@ export async function pageEcole(id){
         </nav>
 
         <h1>${nom}</h1>
-        ${photo(publicUrl(`ecole/${id}.jpg`), nom, 400, 300)}
+        ${photo(publicUrl('ecole', `${id}.jpg`), nom, 400, 300)}
         <h2>Équipes</h2>
             ${equipesList(equipes)}
         ${lienMain()}
