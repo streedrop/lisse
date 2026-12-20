@@ -57,3 +57,9 @@ export async function updateStatutMatch(id, statut) {
   if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
   return data[0];
 }
+
+export async function createMatch(match) {
+  const { data, error } = await supabase.from('match').insert(match).select().single();
+  if (error) throw error;
+  return data;
+}

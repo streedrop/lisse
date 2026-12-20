@@ -25,3 +25,9 @@ export async function getEquipesParEcole(id) {
   if (error) throw error;
   return data;
 }
+
+export async function getEquipesParSaison(annee) {
+  const { data, error } = await supabase.from('equipe').select('*, ecole(nom)').eq('annee_saison', annee).order('is_juv', { ascending: false }).order('nom');
+  if (error) throw error;
+  return data;
+}

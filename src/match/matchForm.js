@@ -1,0 +1,90 @@
+import { html } from "lit-html";
+
+import { Modal } from 'bootstrap';
+
+import { partition } from "../helpers/array";
+
+import { createMatch } from "./api";
+import { equipePicker } from "./matchFormEquipePicker";
+import { getEquipesParSaison } from "../equipes/api";
+
+export async function matchForm(id_tournoi, annee, onChange){
+
+    async function onSubmit(e) {
+        e.preventDefault();
+        const data = new FormData(e.target);
+
+        const textOrNull = (name) => data.get(name)?.trim() || null;
+
+        const match = {
+            id_tournoi,
+            id_equipe1: data.get('id_equipe1'),
+            id_equipe2: data.get('id_equipe2'),
+            heure_debut: textOrNull('heure_debut'),
+            statut: 'planifie',
+            plateau: textOrNull('plateau')
+        };
+
+        try {
+            await createMatch(match); // Créer match
+            Modal.getOrCreateInstance(e.target.closest('.modal')).hide(); // Fermer modal
+            e.target.reset(); // Vider formulaire
+            picker.reset(); // Remettre le sélecteur à "cadet"
+            await onChange(); // Re-render les matchs
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    const equipes = await getEquipesParSaison(annee);
+
+    const [juv, cad] = partition(equipes, (e) => e.is_juv);
+
+    const picker = equipePicker({ cad, juv });
+
+    return html`
+    <div class="modal" id="matchForm" tabindex="-1">
+        <div class="modal-dialog">
+            <form @submit=${onSubmit} class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Ajouter un match</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex flex-column gap-3">
+
+                    ${picker.template}
+
+                    <div class="d-flex gap-3">
+                        <div>
+                            <label class="form-label" for="heure_debut">Heure</label>
+                            <select class="form-select" id="heure_debut" name="heure_debut" aria-label="Heure">
+                                <option selected value="">À définir</option>
+                                <option value="09:00">9h</option>
+                                <option value="10:00">10h</option>
+                                <option value="11:00">11h</option>
+                                <option value="12:00">12h</option>
+                                <option value="13:00">13h</option>
+                                <option value="14:00">14h</option>
+                                <option value="15:00">15h</option>
+                                <option value="16:00">16h</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label" for="plateau">Plateau</label>
+                            <select class="form-select" id="plateau" name="plateau" aria-label="Plateau">
+                                <option selected value="">À définir</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `;
+}

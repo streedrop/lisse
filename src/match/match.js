@@ -12,9 +12,9 @@ import { improsList } from '../impro/improsList';
 import { improForm } from '../impro/improForm';
 
 export async function pageMatch(id) {
-    const container = document.createElement('div'); // only this part gets redrawn
+    const improDataContainer = document.createElement('div'); // only this part gets redrawn
 
-    const contenu = (match, impros) => {
+    const refreshableImprosData = (match, impros) => {
         const { equipe1, equipe2, statut } = match;
         const score = resolveScore(impros);
 
@@ -37,7 +37,7 @@ export async function pageMatch(id) {
 
     const refresh = async () => {
         const [match, impros] = await Promise.all([getMatch(id), getImprosParMatch(id)]);
-        render(contenu(match, impros), container);
+        render(refreshableImprosData(match, impros), improDataContainer);
         return match;
     };
 
@@ -52,7 +52,7 @@ export async function pageMatch(id) {
             </ol>
         </nav>
 
-        ${container}
+        ${improDataContainer}
 
         ${lienMain()}
     `;
