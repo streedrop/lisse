@@ -15,7 +15,7 @@ import { getStaff } from '../staff/api';
 export async function pageMatch(id) {
     const improDataContainer = document.createElement('div'); // only this part gets redrawn
 
-    const staff = await getStaff();
+    let staff = null; // chargé une seule fois, après le premier getMatch
 
     const refreshableImprosData = (match, impros) => {
         const { equipe1, equipe2, statut } = match;
@@ -40,6 +40,7 @@ export async function pageMatch(id) {
 
     const refresh = async () => {
         const [match, impros] = await Promise.all([getMatch(id), getImprosParMatch(id)]);
+        if (staff === null) staff = await getStaff(match.tournoi.annee_saison);
         render(refreshableImprosData(match, impros), improDataContainer);
         return match;
     };

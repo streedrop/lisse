@@ -52,7 +52,7 @@ export function matchDashboard(match, { staff, onChange }) {
         }
     }
 
-    const staffOptions = (selected) => staff.map((s) => html`
+    const staffOptions = (selected) => staff?.map((s) => html`
         <option value="${s.id}" ?selected=${s.id == selected}>${s.prenom} ${s.nom}</option>
     `);
 
