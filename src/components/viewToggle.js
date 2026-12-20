@@ -23,7 +23,7 @@ const saveMode = (name, mode) => {
 export function itemsView({ mode, items, listItem, cardItem }) {
     return mode === 'card'
         ? html`<div class="d-flex flex-wrap gap-3">${items.map((i) => cardItem(i))}</div>`
-        : html`<div class="list-group w-50">${items.map((i) => listItem(i))}</div>`;
+        : html`<div class="list-group">${items.map((i) => listItem(i))}</div>`;
 }
 
 // Un seul sélecteur + tout le contenu de la page qui en dépend
