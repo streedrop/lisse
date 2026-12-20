@@ -5,14 +5,17 @@ import { staffOnly } from '../components/staffOnly';
 
 import { getMatch } from './api';
 import { resolveScore, resultat } from './score';
-import { matchStatutButton } from './matchStatutButton';
+import { matchDashboard } from './matchDashboard';
 
 import { getImprosParMatch } from '../impro/api';
 import { improsList } from '../impro/improsList';
 import { improForm } from '../impro/improForm';
+import { getStaff } from '../staff/api';
 
 export async function pageMatch(id) {
     const improDataContainer = document.createElement('div'); // only this part gets redrawn
+
+    const staff = await getStaff();
 
     const refreshableImprosData = (match, impros) => {
         const { equipe1, equipe2, statut } = match;
@@ -27,7 +30,7 @@ export async function pageMatch(id) {
             <h2>${score.s1} : ${score.s2}</h2>
             ${resultat(statut, score, equipe1, equipe2)}
 
-            ${staffOnly(matchStatutButton({ id, statut, onChange: refresh }))}
+            ${staffOnly(matchDashboard(match, { staff, onChange: refresh }))}
 
             ${improsList(impros, equipe1.nom, equipe2.nom, id, refresh)}
 

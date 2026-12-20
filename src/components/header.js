@@ -46,6 +46,7 @@ export function header(state) {
                         <div class="collapse navbar-collapse" id="navbarNav">
                             <div class="navbar-nav">
                                 ${navLink('#/', 'Accueil', '')}
+                                ${navLink('#/staff', 'Staff', 'staff')}
                                 ${navLink('#/ecoles', 'Écoles', 'ecole')}
                                 ${navLink('#/equipes', 'Équipes', 'equipe')}
                                 ${navLink('#/coachs', 'Coachs', 'coach')}

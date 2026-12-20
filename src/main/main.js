@@ -2,6 +2,7 @@ import { html } from 'lit-html';
 
 import logo from '../assets/Logo_LISSE_couleur.png';
 
+import { lienStaff } from '../staff/staff';
 import { lienEcoles } from '../ecoles/ecoles';
 import { lienEquipes } from '../equipes/equipes';
 import { lienCoachs } from '../coach/coachs';
@@ -24,6 +25,7 @@ export const pageMain = () => html`
     
     <h1>Répertoire LISSE</h1>
     <ul class="list-group">
+        <li class="list-group-item">${lienStaff()}</li>
         <li class="list-group-item">${lienEcoles()}</li>
     </ul>
     <h2>Saison 2027</h2>

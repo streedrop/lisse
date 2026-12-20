@@ -58,6 +58,30 @@ export async function updateStatutMatch(id, statut) {
   return data[0];
 }
 
+export async function updateStatsStaffMatch(id, id_stats) {
+  const { data, error } = await supabase
+    .from('match')
+    .update({ id_stats })
+    .eq('id', id)
+    .select('id, id_stats');
+
+  if (error) throw error;
+  if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
+  return data[0];
+}
+
+export async function updateArbitreMatch(id, id_arbitre) {
+  const { data, error } = await supabase
+    .from('match')
+    .update({ id_arbitre })
+    .eq('id', id)
+    .select('id, id_arbitre');
+
+  if (error) throw error;
+  if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
+  return data[0];
+}
+
 export async function createMatch(match) {
   const { data, error } = await supabase.from('match').insert(match).select().single();
   if (error) throw error;

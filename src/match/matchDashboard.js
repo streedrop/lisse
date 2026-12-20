@@ -1,0 +1,95 @@
+import { html } from 'lit-html';
+
+import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch } from './api';
+
+const ACTIONS = {
+    planifie: {
+        next: 'en_cours',
+        btnClass: 'btn-danger',
+        icon: 'record-circle',
+        label: 'Démarrer le match',
+    },
+    en_cours: {
+        next: 'termine',
+        btnClass: 'btn-success',
+        icon: 'check-circle',
+        label: 'Terminer le match',
+        confirm: 'Terminer ce match ?',
+    },
+    termine: {
+        next: 'en_cours',
+        btnClass: 'btn-danger',
+        icon: 'arrow-clockwise',
+        label: 'Réouvrir le match',
+    },
+};
+
+export function matchDashboard(match, { staff, onChange }) {
+    const { id, statut, id_stats, id_arbitre } = match;
+
+    const action = ACTIONS[statut];
+    if (!action) return ''; // 'termine': nothing to do
+
+    const onClick = async () => {
+        if (action.confirm && !confirm(action.confirm)) return;
+        try {
+            await updateStatutMatch(id, action.next);
+            await onChange();
+        } catch (err) {
+            console.error(err);
+            alert('Impossible de modifier le statut du match.');
+        }
+    };
+
+    const onStaffUpdate = async (e) => {
+        const updateFunc = e.target.name == 'id_arbitre' ? updateArbitreMatch : updateStatsStaffMatch;
+        try {
+            await updateFunc(id, e.target.value);
+            await onChange();
+        } catch (err) {
+            console.error(err);
+            alert('Impossible de modifier le staff du match.');
+        }
+    }
+
+    const staffOptions = (selected) => staff.map((s) => html`
+        <option value="${s.id}" ?selected=${s.id == selected}>${s.prenom} ${s.nom}</option>
+    `);
+
+    return html`
+    <div class="card w-25">
+        <div class="card-body">
+            <p class="fs-6 lh-1 m-0">je sais vraiment pas où mettre ce bloc-là c'est laid partout mais c'est important</p>
+            <h3 class="card-title text-center">Feuille de match</h3>
+
+            <div class="my-3 d-flex flex-column gap-3">
+                <div class="row">
+                    <label class="col-3 col-form-label" for="arbitre">Arbitre</label>
+                    <div class="col-9">
+                        <select class="form-select" id="arbitre" name="id_arbitre" required @change=${onStaffUpdate}>
+                            <option value="" ?selected=${!id_arbitre} disabled>Sélectionnez...</option>
+                            ${staffOptions(id_arbitre)}
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <label class="col-3 col-form-label" for="stats">Stats</label>
+                    <div class="col-9">
+                        <select class="form-select" id="stats" name="id_stats" required @change=${onStaffUpdate}>
+                            <option value="" ?selected=${!id_stats} disabled>Sélectionnez...</option>
+                            ${staffOptions(id_stats)}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn ${action.btnClass} d-flex mx-auto gap-2" @click=${onClick}>
+                <i class="bi bi-${action.icon}" aria-hidden="true"></i>
+                <span>${action.label}</span>
+            </button>
+
+        </div>
+    </div>
+
+    `;
+}

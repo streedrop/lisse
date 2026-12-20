@@ -9,6 +9,8 @@ import { guard } from './security/guard';
 import { pageMfaSetup } from './login/mfaSetup';
 import { pageMfaVerification } from './login/mfaVerification';
 
+import { header } from './components/header';
+
 import { pageMain } from './main/main';
 import { pageLogin } from './login/login';
 import { pageEcoles } from './ecoles/ecoles';
@@ -21,8 +23,7 @@ import { pageTournois } from './tournoi/tournois';
 import { pageTournoi } from './tournoi/tournoi';
 import { pageMatchs } from './match/matchs';
 import { pageMatch } from './match/match';
-
-import { header } from './components/header';
+import { pageStaff } from './staff/staff';
 
 const routes = {
   '': pageMain,
@@ -38,7 +39,8 @@ const routes = {
   'tournois' : pageTournois,
   'tournoi' : pageTournoi,
   'matchs' : pageMatchs,
-  'match' : pageMatch
+  'match' : pageMatch,
+  'staff' : pageStaff,
 };
 
 let lastRenderId = 0;
