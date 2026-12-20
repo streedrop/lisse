@@ -11,7 +11,7 @@ export async function getStaff(saison) {
   const staff = data
     .map(({ annee_saison, staff, photo }) => ({ ...staff, annee_saison, photo }))
     .sort((a, b) =>
-      b.annee_saison - a.annee_saison || a.prenom.localeCompare(b.prenom));
+      b.annee_saison - a.annee_saison);
 
   return staff;
 }
