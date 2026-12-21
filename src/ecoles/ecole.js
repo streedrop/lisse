@@ -1,7 +1,8 @@
 import { html } from 'lit-html';
 
+import { breadcrumb } from '../components/breadcrumb';
+
 import { photo, publicUrl } from '../photo';
-import { lienMain } from '../main/main';
 
 import { getEcole } from './api';
 import { getEquipesParEcole } from '../equipes/api';
@@ -12,18 +13,19 @@ export async function pageEcole(id){
     const equipes = await getEquipesParEcole(id);
 
     return html`
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
-                <li class="breadcrumb-item"><a href="#/ecoles">Écoles</a></li>
-                <li class="breadcrumb-item active" aria-current="page">${nom}</li>
-            </ol>
-        </nav>
+        ${breadcrumb(['ecoles'], nom)}
 
-        <h1>${nom}</h1>
-        ${photo(publicUrl('ecole', `${id}.jpg`), nom, 400, 300)}
-        <h2>Équipes</h2>
-            ${equipesList(equipes)}
-        ${lienMain()}
+        <div class="card text-bg-dark overflow-hidden">
+            <img src="${publicUrl('ecole', `${id}.jpg`)}" class="card-img" alt="${nom}"
+                style="height: 275px; object-fit: cover; object-position: middle;">
+
+            <div class="card-img-overlay d-flex flex-column justify-content-end"
+                style="background: linear-gradient(transparent 40%, rgba(0, 0, 0, .75));">
+                <h1 class="card-title mb-0">${nom}</h1>
+                <p class="card-text small">${adresse}</p>
+            </div>
+        </div>
+
+        ${equipesList(equipes)}
     `;
 }

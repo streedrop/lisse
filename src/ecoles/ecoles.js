@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { lienMain } from '../main/main';
+import { breadcrumb } from '../components/breadcrumb';
 
 import { getEcoles } from './api';
 
@@ -14,17 +14,11 @@ export async function pageEcoles(){
     const ecoles = await getEcoles();
 
     return html`
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Écoles</li>
-            </ol>
-        </nav>
+        ${breadcrumb([], 'ecoles')}
 
         <h1>Écoles</h1>
         <div class="d-flex flex-wrap justify-content-between row-gap-3">
             ${ecoles.map((ecole) => ecoleCard(ecole))}
         </div>
-        ${lienMain()}
     `;
 }

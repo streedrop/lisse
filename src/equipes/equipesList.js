@@ -6,6 +6,19 @@ import { equipeListItem } from './equipeListItem';
 import { equipeCard } from './equipeCard';
 
 import { withViewToggle, itemsView } from '../components/viewToggle';
+import { saisonSection } from '../components/saisonSection';
+
+const equipesView = (title, mode, equipes) => html`                    
+    <div class="col-6">
+        <h4>${title}</h4>
+        ${itemsView({
+            mode,
+            items: equipes,
+            listItem: equipeListItem,
+            cardItem: equipeCard,
+        })}
+    </div>
+`
 
 export function equipesList(equipes){
     const parSaison = Object.groupBy(equipes, (e) => e.annee_saison);
@@ -13,34 +26,16 @@ export function equipesList(equipes){
 
     return withViewToggle({
         name: 'vue-equipes',
+        title: html`<h1>Équipes</h1>`,
         content: (mode) => saisons.map((saison) => {
             const [juv, cad] = partition(parSaison[saison], (e) => e.is_juv);
 
-            return html`
-            <section class="mb-3">
-                <h3>Saison ${saison}</h3>
+            return saisonSection(saison, html`
                 <div class="d-flex gap-2 my-4">
-                    <div class="col-6">
-                        <h4>Cadets</h4>
-                        ${itemsView({
-                            mode,
-                            items: cad,
-                            listItem: equipeListItem,
-                            cardItem: equipeCard,
-                        })}
-                    </div>
-                    <div class="col-6">
-                        <h4>Juvéniles</h4>
-                        ${itemsView({
-                            mode,
-                            items: juv,
-                            listItem: equipeListItem,
-                            cardItem: equipeCard,
-                        })}
-                    </div>
+                    ${equipesView('Cadets', mode, cad)}
+                    ${equipesView('Juvéniles', mode, juv)}
                 </div>
-            </section>
-        `
-        }),
+            `)
+        })
     });
 }

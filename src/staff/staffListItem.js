@@ -5,8 +5,8 @@ export function staffListItem(staff) {
 
     return html`
         <div class="list-group-item d-flex gap-3">
-            <span class="fw-bold">${prenom} ${nom}</span>
-            <span class="ms-auto text-secondary">${id === 1 ? "Coordonatrice" : "Arbitre"}</span>
+            <span class="dela">${prenom.toUpperCase()} ${nom.toUpperCase()}</span>
+            <span class="ms-auto text-secondary raleway">${id === 1 ? "Coordonatrice" : "Arbitre"}</span>
         </div>
     `;
 }

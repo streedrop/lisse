@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { lienMain } from '../main/main';
+import { breadcrumb } from '../components/breadcrumb';
 
 import { getInterpretes } from './api';
 
@@ -15,17 +15,10 @@ export async function pageInterpretes(saison){
     const interpretes = await getInterpretes(saison);
 
     return html`
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Interprètes</li>
-            </ol>
-        </nav>
+        ${breadcrumb([], 'interpretes')}
 
         <h1>Interprètes</h1>
 
-
         ${interpretesList(interpretes)}
-        ${lienMain()}
     `;
 }

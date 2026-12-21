@@ -32,8 +32,8 @@ export function header(state) {
         <header>
             <nav class="navbar navbar-expand-lg bg-body-tertiary">
                 <div class="container">
-                    <a class="navbar-brand" href="#/">
-                        Répertoire LISSE
+                    <a class="navbar-brand dela" href="#/">
+                        LISSE
                     </a>
 
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
@@ -52,7 +52,6 @@ export function header(state) {
                                 ${navLink('#/coachs', 'Coachs', 'coach')}
                                 ${navLink('#/interpretes', 'Interprètes', 'interprete')}
                                 ${navLink('#/tournois', 'Tournois', 'tournoi')}
-                                ${navLink('#/matchs', 'Matchs', 'match')}
                             </div>
                         </div>` : ''
                     }

@@ -1,0 +1,10 @@
+.star-hover .star-fill {
+    opacity: 0;
+    transition: opacity .15s;
+}
+.star-hover:hover .star-fill {
+    opacity: 1;
+}
+.star-hover:hover .star-letter {
+    color: #000; /* readable on the yellow fill, also in dark theme */
+}

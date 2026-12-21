@@ -4,6 +4,7 @@ import { tournoiListItem } from './tournoiListItem';
 import { tournoiCard } from './tournoiCard';
 
 import { withViewToggle, itemsView } from '../components/viewToggle';
+import { saisonSection } from '../components/saisonSection';
 
 export function tournoisList(tournois){
     const parSaison = Object.groupBy(tournois, (t) => t.annee_saison);
@@ -11,16 +12,16 @@ export function tournoisList(tournois){
 
     return withViewToggle({
         name: 'vue-tournois',
-        content: (mode) => saisons.map((saison) => html`
-            <section class="mb-3">
-                <h3>Saison ${saison}</h3>
+        title: html`<h1>Tournois</h1>`,
+        content: (mode) => saisons.map((saison) => 
+            saisonSection(saison, html`
                 ${itemsView({
                     mode,
                     items: parSaison[saison],
                     listItem: tournoiListItem,
                     cardItem: tournoiCard,
                 })}
-            </section>
-        `),
+            `)
+        )
     });
 }

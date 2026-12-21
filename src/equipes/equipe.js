@@ -1,7 +1,5 @@
 import { html } from 'lit-html';
 
-import { lienMain } from '../main/main';
-
 import { getEquipe } from './api';
 
 import { getInterpretesParEquipe } from '../interprete/api';
@@ -9,6 +7,7 @@ import { interpreteCard } from '../interprete/interpreteCard';
 import { getCoachsParEquipe } from '../coach/api';
 import { coachCard } from '../coach/coachCard';
 import { photo, publicUrl } from '../photo';
+import { breadcrumb } from '../components/breadcrumb';
 
 export async function pageEquipe(id){
     const { ecole, nom, is_juv, annee_saison, photo: photoUrl } = await getEquipe(id);
@@ -18,17 +17,12 @@ export async function pageEquipe(id){
     const nomEquipe = nom ?? ecole.nom;
 
     return html`
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
-                <li class="breadcrumb-item"><a href="#/equipes">Équipes</a></li>
-                <li class="breadcrumb-item active" aria-current="page">${nomEquipe}</li>
-            </ol>
-        </nav>
+        ${breadcrumb(['equipes'], nomEquipe)}
 
         <h1>${nomEquipe}</h1>
         <p>Équipe ${is_juv ? "juvénile" : "cadette"} de la saison ${annee_saison}</p>
         ${photo(publicUrl('equipe', photoUrl), nom, 400, 400)}
+
         ${coachs.length > 0 ? html`
             <section id="coachs">
                 <h2>Coach${coachs.length > 1 ? "s" : ""}</h2>
@@ -37,6 +31,7 @@ export async function pageEquipe(id){
                 </div>
             </section>
         ` : ''}
+
         ${interpretes.length > 0 ? html`
             <section id="interpretes">
                 <h2>Interprète${interpretes.length > 1 ? "s" : ""}</h2>
@@ -45,6 +40,5 @@ export async function pageEquipe(id){
                 </div>
             </section>
         ` : ''}
-        ${lienMain()}
     `;
 }

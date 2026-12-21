@@ -2,6 +2,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import 'bootstrap-icons/font/bootstrap-icons.min.css';
 
+import './styles/palette.css';
+import './styles/fonts.js';
+
 import { html, render } from 'lit-html';
 
 import { onAuthChange } from './security/auth';
@@ -10,6 +13,7 @@ import { pageMfaSetup } from './login/mfaSetup';
 import { pageMfaVerification } from './login/mfaVerification';
 
 import { header } from './components/header';
+import { lienMain } from './main/main';
 
 import { pageMain } from './main/main';
 import { pageLogin } from './login/login';
@@ -21,7 +25,6 @@ import { pageCoachs } from './coach/coachs';
 import { pageInterpretes } from './interprete/interpretes';
 import { pageTournois } from './tournoi/tournois';
 import { pageTournoi } from './tournoi/tournoi';
-import { pageMatchs } from './match/matchs';
 import { pageMatch } from './match/match';
 import { pageStaff } from './staff/staff';
 
@@ -38,7 +41,6 @@ const routes = {
   'interpretes': pageInterpretes,
   'tournois' : pageTournois,
   'tournoi' : pageTournoi,
-  'matchs' : pageMatchs,
   'match' : pageMatch,
   'staff' : pageStaff,
 };
@@ -65,7 +67,12 @@ async function show() {
   // Render content
   render(html`
     ${header(state)}
-    <div class="container mt-4">${content}</div>
+    <div class="container mt-4 d-flex flex-column gap-4">
+
+      ${content}
+
+      ${lienMain()}
+    </div>
   `, document.getElementById('app'));
 
   if (section) document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });

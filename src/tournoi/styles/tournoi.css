@@ -1,0 +1,19 @@
+.plateau-1 {
+    background-color: var(--plateau-1);
+}
+
+.plateau-2 {
+    background-color: var(--plateau-2);
+}
+
+.horaire-gris {
+    background-color: rgb(243, 243, 243);
+}
+
+.match:hover .horaire-gris {
+    background-color: var(--bs-gray-300);
+}
+
+.match {
+    --bs-list-group-action-hover-bg: var(--bs-gray-300);
+}

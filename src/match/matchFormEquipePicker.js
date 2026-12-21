@@ -26,7 +26,10 @@ export function equipePicker({ cad, juv }) {
 
     equipeSelectsContainer.style.display = 'contents';
 
-    const refresh = (equipes) => render(refreshableEquipeSelects(equipes), equipeSelectsContainer);
+    const refresh = (equipes) => {
+        render(refreshableEquipeSelects(equipes), equipeSelectsContainer);
+        equipeSelectsContainer.querySelectorAll('select').forEach((s) => { s.selectedIndex = 0; });
+    }
     refresh(cad); // Cadet is checked by default
 
     const onChange = (e) => refresh(e.target.value === 'cadet' ? cad : juv);

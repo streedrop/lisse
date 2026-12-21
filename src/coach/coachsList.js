@@ -4,6 +4,7 @@ import { coachCard } from './coachCard';
 import { coachListItem } from './coachListItem';
 
 import { withViewToggle, itemsView } from '../components/viewToggle';
+import { saisonSection } from '../components/saisonSection';
 
 export function coachsList(coachs){
     const parSaison = Object.groupBy(coachs, (c) => c.equipe.annee_saison);
@@ -11,16 +12,16 @@ export function coachsList(coachs){
 
     return withViewToggle({
         name: 'vue-coachs',
-        content: (mode) => saisons.map((saison) => html`
-            <section class="mb-3">
-                <h3>Saison ${saison}</h3>
-                ${itemsView({
+        title: html`<h1>Coachs</h1>`,
+        content: (mode) => saisons.map((saison) => 
+            saisonSection(saison,
+                itemsView({
                     mode,
                     items: parSaison[saison],
                     listItem: coachListItem,
                     cardItem: coachCard,
-                })}
-            </section>
-        `),
+                })
+            )
+        )
     });
 }

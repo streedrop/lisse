@@ -1,6 +1,7 @@
 import { html } from 'lit-html';
 
 import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch } from './api';
+import { interpretesListMatch } from './presences/interpretesListMatch';
 
 const ACTIONS = {
     planifie: {
@@ -24,7 +25,7 @@ const ACTIONS = {
     },
 };
 
-export function matchDashboard(match, { staff, onChange }) {
+export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, onChange }) {
     const { id, statut, id_stats, id_arbitre } = match;
 
     const action = ACTIONS[statut];
@@ -57,37 +58,46 @@ export function matchDashboard(match, { staff, onChange }) {
     `);
 
     return html`
-    <div class="card w-25">
+    <div class="card">
         <div class="card-body">
             <p class="fs-6 lh-1 m-0">je sais vraiment pas où mettre ce bloc-là c'est laid partout mais c'est important</p>
-            <h3 class="card-title text-center">Feuille de match</h3>
+            <h3 class="card-title">Feuille de match - Section staff</h3>
 
-            <div class="my-3 d-flex flex-column gap-3">
-                <div class="row">
-                    <label class="col-3 col-form-label" for="arbitre">Arbitre</label>
-                    <div class="col-9">
-                        <select class="form-select" id="arbitre" name="id_arbitre" required @change=${onStaffUpdate}>
-                            <option value="" ?selected=${!id_arbitre} disabled>Sélectionnez...</option>
-                            ${staffOptions(id_arbitre)}
-                        </select>
+            <div class="w-25 mb-3">
+                <div class="my-3 d-flex flex-column gap-3">
+                    <div class="row">
+                        <label class="col-3 col-form-label" for="arbitre">Arbitre</label>
+                        <div class="col-9">
+                            <select class="form-select" id="arbitre" name="id_arbitre" required @change=${onStaffUpdate}>
+                                <option value="" ?selected=${!id_arbitre} disabled>Sélectionnez...</option>
+                                ${staffOptions(id_arbitre)}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-3 col-form-label" for="stats">Stats</label>
+                        <div class="col-9">
+                            <select class="form-select" id="stats" name="id_stats" required @change=${onStaffUpdate}>
+                                <option value="" ?selected=${!id_stats} disabled>Sélectionnez...</option>
+                                ${staffOptions(id_stats)}
+                            </select>
+                        </div>
                     </div>
                 </div>
-                <div class="row">
-                    <label class="col-3 col-form-label" for="stats">Stats</label>
-                    <div class="col-9">
-                        <select class="form-select" id="stats" name="id_stats" required @change=${onStaffUpdate}>
-                            <option value="" ?selected=${!id_stats} disabled>Sélectionnez...</option>
-                            ${staffOptions(id_stats)}
-                        </select>
-                    </div>
-                </div>
+                
+
+                <button type="button" class="btn ${action.btnClass} d-flex mx-auto gap-2" @click=${onClick}>
+                    <i class="bi bi-${action.icon}" aria-hidden="true"></i>
+                    <span>${action.label}</span>
+                </button>
             </div>
 
-            <button type="button" class="btn ${action.btnClass} d-flex mx-auto gap-2" @click=${onClick}>
-                <i class="bi bi-${action.icon}" aria-hidden="true"></i>
-                <span>${action.label}</span>
-            </button>
-
+            <h2>Présences</h2>
+            <div class="d-flex">
+                
+                ${interpretesListMatch(interpretes_equipe1)}
+                ${interpretesListMatch(interpretes_equipe2)}
+            </div>
         </div>
     </div>
 

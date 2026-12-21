@@ -12,6 +12,10 @@
     "vite": "^8.4.3"
   },
   "dependencies": {
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/krona-one": "^5.3.1",
+    "@fontsource/raleway": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",

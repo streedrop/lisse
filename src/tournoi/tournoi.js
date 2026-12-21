@@ -1,6 +1,8 @@
 import { html, render } from 'lit-html';
 
-import { lienMain } from '../main/main';
+import './styles/tournoi.css'
+
+import { breadcrumb } from '../components/breadcrumb';
 
 import { getTournoi } from './api';
 
@@ -23,16 +25,24 @@ export async function pageTournoi(id){
         const [pVide, avecPlateau] = partition(matchs, (m) => !m.plateau);
         const [p1, p2] = partition(avecPlateau, (m) => m.plateau == 1);
         return html`
-            <div class="d-flex gap-2 my-4">
-                <div class="col-6">
-                    <h2>Plateau 1</h2>
-                    <div class="list-group">
+            <div class="d-flex gap-2 my-4 flex-wrap">
+                <div class="col-8">
+                    <div class="list-group rounded-0">
+                        <div class="list-group-item d-flex p-0 border-black">
+                            <span class="col-2 p-2 text-center text-black fw-bold border-end border-black horaire-gris krona">HEURE</span>
+                            <span class="col-8 py-2 text-center text-black fw-bold border-end border-black plateau-1 krona">PLATEAU 1</span>
+                            <span class="col-2 py-2 p-3 text-center text-black fw-bold horaire-gris krona">STATUT</span>
+                        </div>
                         ${p1.map((match) => matchListItem(match))}
                     </div>
                 </div>
-                <div class="col-6">
-                    <h2>Plateau 2</h2>
-                    <div class="list-group">
+                <div class="col-8">
+                    <div class="list-group rounded-0">
+                        <div class="list-group-item d-flex p-0 border-black">
+                            <span class="col-2 p-2 text-center text-black fw-bold border-end border-black horaire-gris krona">HEURE</span>
+                            <span class="col-8 py-2 text-center text-black fw-bold border-end border-black plateau-2 krona">PLATEAU 2</span>
+                            <span class="col-2 py-2 p-3 text-center text-black fw-bold horaire-gris krona">STATUT</span>
+                        </div>
                         ${p2.map((match) => matchListItem(match))}
                     </div>
                 </div>
@@ -58,15 +68,9 @@ export async function pageTournoi(id){
     await refresh();
 
     return html`
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
-                <li class="breadcrumb-item"><a href="#/tournois">Tournois</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Tournoi ${numero}</li>
-            </ol>
-        </nav>
+        ${breadcrumb(['tournois'], `Tournoi ${numero} (${annee_saison})`)}
 
-        <h1>Tournoi ${numero}</h1>
+        <h1 class="krona">TOURNOI ${numero}</h1>
         <p>${formatDate(date)}</p>
         <p>${ecole_hote?.nom}</p>
 
@@ -79,7 +83,5 @@ export async function pageTournoi(id){
         ${form}
 
         ${matchContainer}
-
-        ${lienMain()}
     `;
 }

@@ -6,9 +6,9 @@ export function formatDate(iso) {
         .format(new Date(y, m - 1, d));
 }
 
-export function formatTime(valeur) {
+export function getHourInt(valeur) {
     if (!valeur) return '';
 
-    const [h, m] = valeur.split(":");
-    return `${parseInt(h, 10)}h${m}`;
+    const [h] = valeur.split(":");
+    return parseInt(h);
 }

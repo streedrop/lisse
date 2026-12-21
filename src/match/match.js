@@ -1,6 +1,5 @@
 import { html, render } from 'lit-html';
 
-import { lienMain } from '../main/main';
 import { staffOnly } from '../components/staffOnly';
 
 import { getMatch } from './api';
@@ -11,11 +10,16 @@ import { getImprosParMatch } from '../impro/api';
 import { improsList } from '../impro/improsList';
 import { improForm } from '../impro/improForm';
 import { getStaff } from '../staff/api';
+import { getInterpretesParEquipe } from '../interprete/api';
 
 export async function pageMatch(id) {
     const improDataContainer = document.createElement('div'); // only this part gets redrawn
 
-    let staff = null; // chargé une seule fois, après le premier getMatch
+    let staff = null; // chargé une seule fois, après le premier getMatch car besoin de l'année du tournoi
+
+    // chargs une seule fois, après le premier getMatch car besoin des IDs des équipes
+    let interpretes_equipe1 = null
+    let interpretes_equipe2 = null
 
     const refreshableImprosData = (match, impros) => {
         const { equipe1, equipe2, statut } = match;
@@ -30,7 +34,7 @@ export async function pageMatch(id) {
             <h2>${score.s1} : ${score.s2}</h2>
             ${resultat(statut, score, equipe1, equipe2)}
 
-            ${staffOnly(matchDashboard(match, { staff, onChange: refresh }))}
+            ${staffOnly(matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, onChange: refresh }))}
 
             ${improsList(impros, equipe1.nom, equipe2.nom, id, refresh)}
 
@@ -41,6 +45,8 @@ export async function pageMatch(id) {
     const refresh = async () => {
         const [match, impros] = await Promise.all([getMatch(id), getImprosParMatch(id)]);
         if (staff === null) staff = await getStaff(match.tournoi.annee_saison);
+        if (interpretes_equipe1 === null) interpretes_equipe1 = await getInterpretesParEquipe(match.id_equipe1);
+        if (interpretes_equipe2 === null) interpretes_equipe2 = await getInterpretesParEquipe(match.id_equipe2);
         render(refreshableImprosData(match, impros), improDataContainer);
         return match;
     };
@@ -48,16 +54,8 @@ export async function pageMatch(id) {
     const { equipe1, equipe2 } = await refresh();
 
     return html`
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Accueil</a></li>
-                <li class="breadcrumb-item"><a href="#/matchs">Matchs</a></li>
-                <li class="breadcrumb-item active" aria-current="page">${equipe1.nom} vs ${equipe2.nom}</li>
-            </ol>
-        </nav>
+        ${breadcrumb(['matchs'], `${equipe1.nom} vs ${equipe2.nom} `)}
 
         ${improDataContainer}
-
-        ${lienMain()}
     `;
 }

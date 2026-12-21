@@ -27,7 +27,7 @@ export function itemsView({ mode, items, listItem, cardItem }) {
 }
 
 // Un seul sélecteur + tout le contenu de la page qui en dépend
-export function withViewToggle({ name, content }) {
+export function withViewToggle({ name, title, content }) {
     const container = document.createElement('div'); // seule cette partie est redessinée
 
     const draw = (mode) => {
@@ -39,7 +39,8 @@ export function withViewToggle({ name, content }) {
     draw(initialMode);
 
     return html`
-        <div class="d-flex justify-content-start mb-3">
+        <div class="d-flex justify-content-start gap-3">
+            ${title}
             ${toggleGroup({
                 name,
                 label: "Mode d'affichage",
