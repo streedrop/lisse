@@ -1,6 +1,8 @@
 import { html, render } from 'lit-html';
 
-import { staffOnly } from '../components/staffOnly';
+import { breadcrumb } from '../components/breadcrumb';
+
+import { staffOnly } from '../components/roleOnly';
 
 import { getMatch } from './api';
 import { resolveScore, resultat } from './score';

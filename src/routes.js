@@ -47,6 +47,8 @@ const routes = {
 
 let lastRenderId = 0;
 
+const MODE_2027 = false;
+
 async function show() {
   const renderId = ++lastRenderId;
 
@@ -59,7 +61,7 @@ async function show() {
   // Access requested page or default to main
   if (!(name in routes)) console.log(`Route not found: ${name}`);
   const page = routes[name] ?? pageMain;
-  const content = await page(idOuSaison);
+  const content = await page(MODE_2027 ? idOuSaison ?? 2027 : idOuSaison);
 
   // A newer render started while this one was loading: drop this one
   if (renderId !== lastRenderId) return;

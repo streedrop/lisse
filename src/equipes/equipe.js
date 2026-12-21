@@ -1,5 +1,7 @@
 import { html } from 'lit-html';
 
+import { breadcrumb } from '../components/breadcrumb';
+
 import { getEquipe } from './api';
 
 import { getInterpretesParEquipe } from '../interprete/api';
@@ -7,7 +9,6 @@ import { interpreteCard } from '../interprete/interpreteCard';
 import { getCoachsParEquipe } from '../coach/api';
 import { coachCard } from '../coach/coachCard';
 import { photo, publicUrl } from '../photo';
-import { breadcrumb } from '../components/breadcrumb';
 
 export async function pageEquipe(id){
     const { ecole, nom, is_juv, annee_saison, photo: photoUrl } = await getEquipe(id);

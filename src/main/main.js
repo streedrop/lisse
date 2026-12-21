@@ -1,5 +1,7 @@
 import { html } from 'lit-html';
 
+import { breadcrumb } from '../components/breadcrumb';
+
 import logo from '../assets/Logo_LISSE_couleur.png';
 
 import { lienStaff } from '../staff/staff';
@@ -8,7 +10,6 @@ import { lienEquipes } from '../equipes/equipes';
 import { lienCoachs } from '../coach/coachs';
 import { lienInterpretes } from '../interprete/interpretes';
 import { lienTournois } from '../tournoi/tournois';
-import { breadcrumb } from '../components/breadcrumb';
 
 export const lienMain = () => html`
     <a href="#/">Retourner à l'accueil</a>
@@ -17,7 +18,7 @@ export const lienMain = () => html`
 export const pageMain = () => html`
     ${breadcrumb()}
 
-    <img src=${logo} alt="Logo" style="height: 200px; object-fit: contain;">
+    <img src=${logo} alt="Logo" class="align-self-start" style="height: 200px; object-fit: contain;">
     
     <h1>Répertoire LISSE</h1>
     <ul class="list-group">

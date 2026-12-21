@@ -1,7 +1,7 @@
 import { html } from "lit-html";
 
 import { deleteImpro } from "./api";
-import { staffOnly } from "../components/staffOnly";
+import { staffOnly } from "../components/roleOnly";
 
 function resolveTheme(theme) {
     return theme ?? "(Sans thème)"
