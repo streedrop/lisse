@@ -24,7 +24,7 @@ export async function pageMatch(id) {
     let interpretes_equipe2 = null
 
     const refreshableImprosData = (match, impros) => {
-        const { equipe1, equipe2, statut } = match;
+        const { equipe1, equipe2, statut, etoiles } = match;
         const score = resolveScore(impros);
 
         return html`
@@ -36,7 +36,7 @@ export async function pageMatch(id) {
             <h2>${score.s1} : ${score.s2}</h2>
             ${resultat(statut, score, equipe1, equipe2)}
 
-            ${staffOnly(matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, onChange: refresh }))}
+            ${staffOnly(matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, etoiles, onChange: refresh }))}
 
             ${improsList(impros, equipe1.nom, equipe2.nom, id, refresh)}
 

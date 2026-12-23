@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch } from './api';
+import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch } from './api';
 import { interpretesListMatch } from './presences/interpretesListMatch';
 
 const ACTIONS = {
@@ -25,7 +25,7 @@ const ACTIONS = {
     },
 };
 
-export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, onChange }) {
+export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, etoiles, onChange }) {
     const { id, statut, id_stats, id_arbitre } = match;
 
     const action = ACTIONS[statut];
@@ -52,6 +52,26 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
             alert('Impossible de modifier le staff du match.');
         }
     }
+
+    // Si l'interprète avait déjà l'étoile, retirer l'étoile, sinon, lui ajouter.
+    const toggleEtoile = async (slot, id_interprete, active) => {
+        try {
+            if (active) await removeEtoileMatch(id, slot);
+            else await updateEtoileMatch(id, id_interprete, slot);
+            await onChange();
+        } catch (err) {
+            console.error(err);
+            alert("Impossible de modifier l'étoile.");
+        }
+    };
+
+    // Une fonction qui définira en BD l'étoile (1/2), 
+    // Une fonction qui définira en BD l'étoile de l'arbitre,
+    // (éventuellement) Fonction(s) pour les présences 
+    const handlersFor = (teamSlot) => ({
+        onStarTeam: (id_interprete, active) => toggleEtoile(teamSlot, id_interprete, active),
+        onStarArbitre: (id_interprete, active) => toggleEtoile('arbitre', id_interprete, active),
+    });
 
     const staffOptions = (selected) => staff?.map((s) => html`
         <option value="${s.id}" ?selected=${s.id == selected}>${s.prenom} ${s.nom}</option>
@@ -95,8 +115,16 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
             <h2>Présences</h2>
             <div class="d-flex">
                 
-                ${interpretesListMatch(interpretes_equipe1)}
-                ${interpretesListMatch(interpretes_equipe2)}
+                ${interpretesListMatch(
+                    interpretes_equipe1,
+                    { equipe: etoiles.equipe1, arbitre: etoiles.arbitre },
+                    handlersFor(1)
+                )}
+                ${interpretesListMatch(
+                    interpretes_equipe2,
+                    { equipe: etoiles.equipe2, arbitre: etoiles.arbitre },
+                    handlersFor(2)
+                )}
             </div>
         </div>
     </div>

@@ -29,8 +29,13 @@ export async function getMatch(id) {
   `)
   .eq('id', id)
   .single();
+
   if (error) throw error;
-  return data;
+
+  const { id_etoile1, id_etoile2, id_etoile_arbitre, ...match } = data;
+
+  return { ...match, etoiles: {equipe1: id_etoile1, equipe2: id_etoile2, arbitre: id_etoile_arbitre} };
+  
 }
 
 export async function getMatchsParTournoi(id) {
@@ -43,6 +48,12 @@ export async function getMatchsParTournoi(id) {
   `)
   .eq('id_tournoi', id)
   .order('heure_debut');
+  if (error) throw error;
+  return data;
+}
+
+export async function createMatch(match) {
+  const { data, error } = await supabase.from('match').insert(match).select().single();
   if (error) throw error;
   return data;
 }
@@ -83,8 +94,41 @@ export async function updateArbitreMatch(id, id_arbitre) {
   return data[0];
 }
 
-export async function createMatch(match) {
-  const { data, error } = await supabase.from('match').insert(match).select().single();
+const COLONNES_ETOILE = {
+  1: 'id_etoile1',
+  2: 'id_etoile2',
+  'arbitre': 'id_etoile_arbitre',
+};
+
+// etoile: 1 || 2 || 'arbitre'
+export async function updateEtoileMatch(id, id_interprete, etoile) {
+  const colonne = COLONNES_ETOILE[etoile];
+  if (!colonne) throw new Error(`Étoile inconnue : ${etoile}`);
+
+  const { data, error } = await supabase
+  .from('match')
+  .update({[colonne]: id_interprete})
+  .eq('id', id)
+  .select(`id, ${colonne}`);
+
   if (error) throw error;
-  return data;
+  if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
+  return data[0];
+}
+
+export async function removeEtoileMatch(id, etoile) {
+  const colonne = COLONNES_ETOILE[etoile];
+  if (!colonne) throw new Error(`Étoile inconnue : ${etoile}`);
+
+  const { data, error } = await supabase
+  .from('match')
+  .update({[colonne]: null})
+  .eq('id', id)
+  .select(`id, ${colonne}`);
+
+  console.log(data)
+
+  if (error) throw error;
+  if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
+  return data[0];
 }
