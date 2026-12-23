@@ -11,7 +11,7 @@ function resolveImproWinner({ point_equipe1: p1, point_equipe2: p2 }, equipe1, e
     return `Point:  ${gagnant} !`;
 }
 
-export function improsList(impros, equipe1, equipe2, id_match, onChange){
+export function improsList(impros, equipe1, equipe2, onChange){
 
     return html`
         <h2>Impros</h2>

@@ -7,7 +7,7 @@ export function formatDate(iso) {
 }
 
 export function getHourInt(valeur) {
-    if (!valeur) return '';
+    if (!valeur) return null;
 
     const [h] = valeur.split(":");
     return parseInt(h);

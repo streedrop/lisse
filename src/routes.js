@@ -47,7 +47,7 @@ const routes = {
 
 let lastRenderId = 0;
 
-const MODE_2027 = import.meta.env.APP_ONLY_CURRENT_SEASON !== 'false';
+const MODE_2027 = import.meta.env.VITE_ONLY_CURRENT_SEASON !== 'false';
 
 async function show() {
   const renderId = ++lastRenderId;

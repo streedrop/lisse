@@ -126,8 +126,6 @@ export async function removeEtoileMatch(id, etoile) {
   .eq('id', id)
   .select(`id, ${colonne}`);
 
-  console.log(data)
-
   if (error) throw error;
   if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
   return data[0];
