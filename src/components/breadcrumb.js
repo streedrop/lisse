@@ -20,7 +20,9 @@ export function breadcrumb(path = [], current) {
                     : html`<li class="breadcrumb-item"><a href="#/">Accueil</a></li>`}
 
                 ${path.map((p) => html`
-                    <li class="breadcrumb-item"><a href="#/${p}">${PAGES.get(p) ?? p}</a></li>
+                    <li class="breadcrumb-item">${
+                        PAGES.get(p) ? html`<a href="#/${p}">${PAGES.get(p)}</a>` : p
+                    }</li>
                 `)}
 
                 ${current

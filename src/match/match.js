@@ -56,7 +56,7 @@ export async function pageMatch(id) {
     const { equipe1, equipe2 } = await refresh();
 
     return html`
-        ${breadcrumb(['matchs'], `${equipe1.nom} vs ${equipe2.nom} `)}
+        ${breadcrumb(['Matchs'], `${equipe1.nom} vs ${equipe2.nom} `)}
 
         ${improDataContainer}
     `;

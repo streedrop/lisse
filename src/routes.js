@@ -47,7 +47,7 @@ const routes = {
 
 let lastRenderId = 0;
 
-const MODE_2027 = false;
+const MODE_2027 = true;
 
 async function show() {
   const renderId = ++lastRenderId;
