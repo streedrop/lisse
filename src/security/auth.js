@@ -1,8 +1,7 @@
 import { supabase } from '../supabase'
+import { MFA_ENABLED } from './env';
 import { getRequiredMfaStep } from './mfa'
 import { ensureRole, clearRole } from './role'
-
-const MFA_ENABLED = import.meta.env.VITE_MFA_ENABLED !== 'false'
 
 export async function signIn(email, password) {
   const { error } = await supabase.auth.signInWithPassword({ email, password })

@@ -7,6 +7,8 @@ import './styles/fonts.js';
 
 import { html, render } from 'lit-html';
 
+import { ONLY_CURRENT_SEASON } from './security/env';
+
 import { onAuthChange } from './security/auth';
 import { guard } from './security/guard';
 import { pageMfaSetup } from './login/mfaSetup';
@@ -48,8 +50,6 @@ const routes = {
 
 let lastRenderId = 0;
 
-const MODE_2027 = import.meta.env.VITE_ONLY_CURRENT_SEASON !== 'false';
-
 async function show() {
   const renderId = ++lastRenderId;
 
@@ -62,7 +62,7 @@ async function show() {
   // Access requested page or default to main
   if (!(name in routes)) notifyError(`Route not found: ${name}`);
   const page = routes[name] ?? pageMain;
-  const content = await page(MODE_2027 ? idOuSaison ?? 2027 : idOuSaison);
+  const content = await page(ONLY_CURRENT_SEASON ? idOuSaison ?? 2027 : idOuSaison);
 
   // A newer render started while this one was loading: drop this one
   if (renderId !== lastRenderId) return;
