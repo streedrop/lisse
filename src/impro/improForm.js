@@ -1,6 +1,7 @@
 import { html } from "lit-html";
 
 import { createImpro } from "./api";
+import { notifyError, notifySuccess } from "../components/toastNotification";
 
 export function improForm(equipe1, equipe2, id_match, numero, onChange){
 
@@ -27,8 +28,9 @@ export function improForm(equipe1, equipe2, id_match, numero, onChange){
             await createImpro(impro);
             e.target.reset();
             await onChange();
+            notifySuccess("Ajoutée.");
         } catch (err) {
-            console.error(err);
+            notifyError("Erreur lors de l'ajout.", err);
         }
     }
 

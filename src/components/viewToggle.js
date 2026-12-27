@@ -16,7 +16,11 @@ const loadMode = (name) => {
 };
 
 const saveMode = (name, mode) => {
-    try { localStorage.setItem(name, mode); } catch {}
+    try { 
+        localStorage.setItem(name, mode); 
+    } catch {
+        // On ignore les erreurs de localStorage car c'est juste un nice-to-have pour les préférences utilisateur
+    }
 };
 
 // Rendu d'UNE liste selon le mode (fonction pure, pas d'état)

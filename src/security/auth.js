@@ -36,9 +36,7 @@ export async function getCurrentState() {
 // Calls back whenever the user logs in, logs out, or the session refreshes
 export function onAuthChange(callback) {
   const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
-      setTimeout(callback, 0);
-    }
+    if (event === 'SIGNED_OUT') setTimeout(callback, 0);
   });
   return () => subscription.unsubscribe();
 }

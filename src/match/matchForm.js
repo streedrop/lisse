@@ -7,6 +7,7 @@ import { partition } from "../helpers/array";
 import { createMatch } from "./api";
 import { equipePicker } from "./matchFormEquipePicker";
 import { getEquipesParSaison } from "../equipes/api";
+import { notifyError, notifySuccess } from "../components/toastNotification";
 
 export async function matchForm(id_tournoi, annee, onChange){
 
@@ -31,7 +32,9 @@ export async function matchForm(id_tournoi, annee, onChange){
             e.target.reset(); // Vider formulaire
             picker.reset(); // Remettre le sélecteur à "cadet"
             await onChange(); // Re-render les matchs
+            notifySuccess("Match créé.");
         } catch (err) {
+            notifyError("Erreur lors de la création.")
             console.error(err);
         }
     }

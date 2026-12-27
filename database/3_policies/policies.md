@@ -10,16 +10,14 @@ Visualiser des photos de `private_photos` est restreint seulement aux utilisateu
 
 ```sql
 (
-    (bucket_id = 'private_photos'::text) AND 
-    (EXISTS 
-        (SELECT 1 FROM user_roles 
-            WHERE
-            (
-                (user_roles.user_id = auth.uid()) AND 
-                (user_roles.role_string = 'ADMIN'::text)
-            )
-        )
+  bucket_id = 'private_photos' AND 
+  EXISTS (
+    SELECT 1 FROM public.user_roles
+    WHERE (
+        user_roles.user_id = (select auth.uid()) AND 
+        user_roles.role_string = 'ADMIN'
     )
+  )
 )
 ```
 

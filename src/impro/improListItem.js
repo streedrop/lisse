@@ -31,7 +31,7 @@ export function improListItem(impro, improWinner, onChange) {
         if (!confirm('Supprimer cette impro ?')) return;
         try {
             await deleteImpro(id);
-            onChange(); 
+            onChange();
         } catch (err) {
             console.error(err);
         }

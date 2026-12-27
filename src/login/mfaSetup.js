@@ -31,7 +31,7 @@ export async function pageMfaSetup() {
             clearEnrollment();
             window.dispatchEvent(new Event('auth-change'));
         } catch {
-        form.querySelector('#error').textContent = 'Code invalide, réessayez';
+            form.querySelector('#error').textContent = 'Code invalide, réessayez';
         }
     }
 }
