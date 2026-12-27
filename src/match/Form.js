@@ -11,6 +11,12 @@ import { notifyError, notifySuccess } from "../components/toastNotification";
 
 export async function matchForm(id_tournoi, annee, onChange){
 
+    function onShow(e) {
+        // relatedTarget is the element that opened the modal
+        const plateau = e.relatedTarget?.dataset.plateau ?? '';
+        e.target.querySelector('#plateau').value = plateau;
+    }
+
     async function onSubmit(e) {
         e.preventDefault();
         const data = new FormData(e.target);
@@ -46,7 +52,7 @@ export async function matchForm(id_tournoi, annee, onChange){
     const picker = equipePicker({ cad, juv });
 
     return html`
-    <div class="modal" id="matchForm" tabindex="-1">
+    <div class="modal" id="matchForm" tabindex="-1" @show.bs.modal=${onShow}>
         <div class="modal-dialog">
             <form @submit=${onSubmit} class="modal-content">
                 <div class="modal-header">

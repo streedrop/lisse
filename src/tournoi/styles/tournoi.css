@@ -6,14 +6,18 @@
     background-color: var(--plateau-2);
 }
 
+.plateau-inconnu {
+    background-color: grey;
+}
+
+.horaire-blanc {
+    background-color: white;
+}
+
 .horaire-gris {
     background-color: rgb(243, 243, 243);
 }
 
-.match:hover .horaire-gris {
+.match:hover .horaire-gris, .match:hover .horaire-blanc {
     background-color: var(--bs-gray-300);
-}
-
-.match {
-    --bs-list-group-action-hover-bg: var(--bs-gray-300);
 }
