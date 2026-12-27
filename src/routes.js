@@ -27,6 +27,7 @@ import { pageTournois } from './tournoi/ListPage';
 import { pageTournoi } from './tournoi/DetailPage';
 import { pageMatch } from './match/DetailPage';
 import { pageStaff } from './staff/ListPage';
+import { notifyError } from './components/toastNotification.js';
 
 const routes = {
   '': pageMain,
@@ -59,7 +60,7 @@ async function show() {
   const { name, state } = await guard(requestedName);
 
   // Access requested page or default to main
-  if (!(name in routes)) console.log(`Route not found: ${name}`);
+  if (!(name in routes)) notifyError(`Route not found: ${name}`);
   const page = routes[name] ?? pageMain;
   const content = await page(MODE_2027 ? idOuSaison ?? 2027 : idOuSaison);
 

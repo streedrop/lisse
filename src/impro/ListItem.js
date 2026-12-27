@@ -2,6 +2,7 @@ import { html } from "lit-html";
 
 import { deleteImpro } from "./api";
 import { staffOnly } from "../components/roleOnly";
+import { notifyError, notifySuccess } from "../components/toastNotification";
 
 function resolveTheme(theme) {
     return theme ?? "(Sans thème)"
@@ -31,9 +32,10 @@ export function improListItem(impro, improWinner, onChange) {
         if (!confirm('Supprimer cette impro ?')) return;
         try {
             await deleteImpro(id);
+            notifySuccess("Supprimée.");
             onChange();
         } catch (err) {
-            console.error(err);
+            notifyError("Erreur lors de la suppression.", err);
         }
     }
 

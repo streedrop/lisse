@@ -40,7 +40,7 @@ function presenceItem(interprete, { isTeamStar, isArbitreStar, onStarTeam, onSta
             <span class="fw-bold">${prenom} ${nom}</span>
             <span class="text-secondary">${numero ? `#${numero}` : ''}</span>
 
-            <div class="d-flex flex-grow-1 gap-3 justify-content-end">
+            <div class="d-flex flex-grow-1 gap-3 justify-content-end align-items-center">
                 ${starButton({
                     active: isTeamStar,
                     disabled: isArbitreStar,

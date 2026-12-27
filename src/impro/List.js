@@ -12,7 +12,6 @@ function resolveImproWinner({ point_equipe1: p1, point_equipe2: p2 }, equipe1, e
 }
 
 export function improsList(impros, equipe1, equipe2, onChange){
-
     return html`
         <h2>Impros</h2>
         <div class="d-flex flex-column gap-2 w-75">

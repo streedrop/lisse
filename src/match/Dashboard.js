@@ -80,7 +80,6 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
     return html`
     <div class="card">
         <div class="card-body">
-            <p class="fs-6 lh-1 m-0">je sais vraiment pas où mettre ce bloc-là c'est laid partout mais c'est important</p>
             <h3 class="card-title">Feuille de match - Section staff</h3>
 
             <div class="w-25 mb-3">

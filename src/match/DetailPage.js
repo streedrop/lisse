@@ -40,7 +40,7 @@ export async function pageMatch(id) {
                 ? matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, etoiles, onChange: reloadMatch })
                 : ''}
 
-            ${improsList(impros, equipe1.nom, equipe2.nom, id, reloadImpros)}
+            ${improsList(impros, equipe1.nom, equipe2.nom, reloadImpros)}
 
             ${canEdit && statut === 'en_cours'
                 ? improForm(equipe1.nom, equipe2.nom, id, impros.length + 1, reloadImpros)
