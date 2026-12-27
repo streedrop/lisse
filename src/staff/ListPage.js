@@ -10,7 +10,7 @@ export const lienStaff = (saison) => html`
     <a href="#/staff">Staff</a>
 `;
 
-export async function pageStaff(saison){
+export async function pageStaff({ saison }){
     const staff = await getStaff(saison);
 
     return html`

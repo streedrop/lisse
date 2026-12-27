@@ -20,8 +20,17 @@ export async function getEquipe(id) {
   return data;
 }
 
-export async function getEquipesParEcole(id) {
-  const { data, error } = await supabase.from('equipe').select('*, ecole(nom)').eq('id_ecole', id).order('is_juv', { ascending: false }).order('nom');
+export async function getEquipesParEcole(id, saison) {
+  let query = supabase
+    .from('equipe')
+    .select('*, ecole(nom)')
+    .eq('id_ecole', id)
+    .order('is_juv', { ascending: false })
+    .order('nom');
+
+  if (saison) query = query.eq('annee_saison', saison);
+
+  const { data, error } = await query;
   if (error) throw error;
   return data;
 }

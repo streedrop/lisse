@@ -13,7 +13,7 @@ import { improForm } from '../impro/Form';
 import { getStaff } from '../staff/api';
 import { getInterpretesParEquipe } from '../interprete/api';
 
-export async function pageMatch(id) {
+export async function pageMatch({ id }) {
     const container = document.createElement('div'); // only the container gets redrawn on changes
     const canEdit = isStaff();
 

@@ -10,7 +10,7 @@ import { getCoachsParEquipe } from '../coach/api';
 import { coachCard } from '../coach/Card';
 import { photo, publicUrl } from '../photo';
 
-export async function pageEquipe(id){
+export async function pageEquipe({ id }){
     const { ecole, nom, is_juv, annee_saison, photo: photoUrl } = await getEquipe(id);
     const coachs = await getCoachsParEquipe(id);
     const interpretes = await getInterpretesParEquipe(id);

@@ -11,7 +11,7 @@ export async function getInterpretes(saison) {
 }
 
 export async function getInterpretesParEquipe(id) {
-  const { data, error } = await supabase.from('interprete').select('*, equipe(nom)').eq('id_equipe', id).order('prenom');
+  const { data, error } = await supabase.from('interprete').select('*, equipe(nom)').eq('id_equipe', id).order('secondaire', { ascending: false });
   if (error) throw error;
   return data;
 }

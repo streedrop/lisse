@@ -8,17 +8,20 @@ import { equipeCard } from './Card';
 import { withViewToggle, itemsView } from '../components/viewToggle';
 import { saisonSection } from '../components/saisonSection';
 
-const equipesView = (title, mode, equipes) => html`                    
-    <div class="col-6">
-        <h4>${title}</h4>
-        ${itemsView({
-            mode,
-            items: equipes,
-            listItem: equipeListItem,
-            cardItem: equipeCard,
-        })}
-    </div>
-`
+function equipesView (title, mode, equipes){
+    if (!equipes.length) return;
+    return html`                    
+        <div class="col-6">
+            <h4>${title}</h4>
+            ${itemsView({
+                mode,
+                items: equipes,
+                listItem: equipeListItem,
+                cardItem: equipeCard,
+            })}
+        </div>
+    `
+}
 
 export function equipesList(equipes){
     const parSaison = Object.groupBy(equipes, (e) => e.annee_saison);
@@ -31,7 +34,7 @@ export function equipesList(equipes){
             const [juv, cad] = partition(parSaison[saison], (e) => e.is_juv);
 
             return saisonSection(saison, html`
-                <div class="d-flex gap-2 my-4">
+                <div class="d-flex gap-2 mb-4">
                     ${equipesView('Cadets', mode, cad)}
                     ${equipesView('Juvéniles', mode, juv)}
                 </div>

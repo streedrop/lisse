@@ -11,7 +11,7 @@ export const lienInterpretes = (saison) => html`
 `;
 
 
-export async function pageInterpretes(saison){
+export async function pageInterpretes({ saison }){
     const interpretes = await getInterpretes(saison);
 
     return html`

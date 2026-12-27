@@ -10,7 +10,7 @@ export const lienEquipes = (saison) => html`
     <a href="#/equipes/${saison ?? ''}">Équipes</a>
 `;
 
-export async function pageEquipes(saison){
+export async function pageEquipes({ saison }){
     const equipes = await getEquipes(saison);
 
     return html`

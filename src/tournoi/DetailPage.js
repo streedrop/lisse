@@ -29,7 +29,7 @@ const plateau = (numero, matchs) => html`
     </div>
 `
 
-export async function pageTournoi(id){
+export async function pageTournoi({ id }){
     const { annee_saison, numero, date, ecole_hote } = await getTournoi(id);
 
     const matchContainer = document.createElement('div');

@@ -53,8 +53,11 @@ let lastRenderId = 0;
 async function show() {
   const renderId = ++lastRenderId;
 
-  // Retrieve required params from URL
-  const [, requestedName = '', idOuSaison, section] = location.hash.split('/');
+  // "#/equipes/3/section?saison=2027" -> path "/equipes/3/section", query "saison=2027"
+  const [path, query = ''] = location.hash.slice(1).split('?');
+  const [, requestedName = '', id, section] = path.split('/');
+  const params = new URLSearchParams(query);
+  const saison = params.get('saison') ?? (ONLY_CURRENT_SEASON ? 2027 : undefined);
 
   // Login guard
   const { name, state } = await guard(requestedName);
@@ -62,7 +65,7 @@ async function show() {
   // Access requested page or default to main
   if (!(name in routes)) notifyError(`Route not found: ${name}`);
   const page = routes[name] ?? pageMain;
-  const content = await page(ONLY_CURRENT_SEASON ? idOuSaison ?? 2027 : idOuSaison);
+  const content = await page({ id, saison });
 
   // A newer render started while this one was loading: drop this one
   if (renderId !== lastRenderId) return;

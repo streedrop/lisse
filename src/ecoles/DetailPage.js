@@ -8,9 +8,9 @@ import { getEcole } from './api';
 import { getEquipesParEcole } from '../equipes/api';
 import { equipesList } from '../equipes/List';
 
-export async function pageEcole(id){
+export async function pageEcole({ id, saison }){
     const { nom, adresse } = await getEcole(id);
-    const equipes = await getEquipesParEcole(id);
+    const equipes = await getEquipesParEcole(id, saison);
 
     return html`
         ${breadcrumb(['ecoles'], nom)}
