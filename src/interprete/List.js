@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { interpreteListItem } from './interpreteListItem';
+import { interpreteListItem } from './ListItem';
 import { saisonSection } from '../components/saisonSection';
 
 export function interpretesList(interpretes){

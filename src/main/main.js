@@ -4,12 +4,12 @@ import { breadcrumb } from '../components/breadcrumb';
 
 import logo from '../assets/Logo_LISSE_couleur.png';
 
-import { lienStaff } from '../staff/staff';
-import { lienEcoles } from '../ecoles/ecoles';
-import { lienEquipes } from '../equipes/equipes';
-import { lienCoachs } from '../coach/coachs';
-import { lienInterpretes } from '../interprete/interpretes';
-import { lienTournois } from '../tournoi/tournois';
+import { lienStaff } from '../staff/ListPage';
+import { lienEcoles } from '../ecoles/ListPage';
+import { lienEquipes } from '../equipes/ListPage';
+import { lienCoachs } from '../coach/ListPage';
+import { lienInterpretes } from '../interprete/ListPage';
+import { lienTournois } from '../tournoi/ListPage';
 
 export const lienMain = () => html`
     <a href="#/">Retourner à l'accueil</a>

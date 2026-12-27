@@ -1,7 +1,7 @@
 import { html } from 'lit-html';
 
-import { tournoiListItem } from './tournoiListItem';
-import { tournoiCard } from './tournoiCard';
+import { tournoiListItem } from './ListItem';
+import { tournoiCard } from './Card';
 
 import { withViewToggle, itemsView } from '../components/viewToggle';
 import { saisonSection } from '../components/saisonSection';

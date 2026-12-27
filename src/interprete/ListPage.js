@@ -4,7 +4,7 @@ import { breadcrumb } from '../components/breadcrumb';
 
 import { getInterpretes } from './api';
 
-import { interpretesList } from './interpretesList';
+import { interpretesList } from './List';
 
 export const lienInterpretes = (saison) => html`
     <a href="#/interpretes/${saison ?? ''}">Interprètes</a>

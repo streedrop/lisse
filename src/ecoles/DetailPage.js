@@ -6,7 +6,7 @@ import { photo, publicUrl } from '../photo';
 
 import { getEcole } from './api';
 import { getEquipesParEcole } from '../equipes/api';
-import { equipesList } from '../equipes/equipesList';
+import { equipesList } from '../equipes/List';
 
 export async function pageEcole(id){
     const { nom, adresse } = await getEcole(id);

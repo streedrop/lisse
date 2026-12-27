@@ -10,8 +10,8 @@ import { formatDate } from '../helpers/date';
 import { partition } from '../helpers/array';
 
 import { getMatchsParTournoi } from '../match/api';
-import { matchListItem } from '../match/matchListItem';
-import { matchForm } from '../match/matchForm';
+import { matchListItem } from '../match/ListItem';
+import { matchForm } from '../match/Form';
 
 import { isStaff } from '../security/role';
 import { staffOnly } from '../components/roleOnly';

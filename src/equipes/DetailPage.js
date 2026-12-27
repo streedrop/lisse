@@ -5,9 +5,9 @@ import { breadcrumb } from '../components/breadcrumb';
 import { getEquipe } from './api';
 
 import { getInterpretesParEquipe } from '../interprete/api';
-import { interpreteCard } from '../interprete/interpreteCard';
+import { interpreteCard } from '../interprete/Card';
 import { getCoachsParEquipe } from '../coach/api';
-import { coachCard } from '../coach/coachCard';
+import { coachCard } from '../coach/Card';
 import { photo, publicUrl } from '../photo';
 
 export async function pageEquipe(id){

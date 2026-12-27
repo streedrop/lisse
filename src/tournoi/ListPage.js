@@ -4,7 +4,7 @@ import { breadcrumb } from '../components/breadcrumb';
 
 import { getTournois } from './api';
 
-import { tournoisList } from './tournoisList';
+import { tournoisList } from './List';
 
 export const lienTournois = (saison) => html`
     <a href="#/tournois/${saison ?? ''}">Tournois</a>

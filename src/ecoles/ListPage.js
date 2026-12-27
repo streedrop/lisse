@@ -4,7 +4,7 @@ import { breadcrumb } from '../components/breadcrumb';
 
 import { getEcoles } from './api';
 
-import { ecoleCard } from './ecoleCard';
+import { ecoleCard } from './Card';
 
 export const lienEcoles = () => html`
     <a href="#/ecoles">Écoles</a>

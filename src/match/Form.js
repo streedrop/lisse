@@ -5,7 +5,7 @@ import { Modal } from 'bootstrap';
 import { partition } from "../helpers/array";
 
 import { createMatch } from "./api";
-import { equipePicker } from "./matchFormEquipePicker";
+import { equipePicker } from "./components/FormEquipePicker";
 import { getEquipesParSaison } from "../equipes/api";
 import { notifyError, notifySuccess } from "../components/toastNotification";
 

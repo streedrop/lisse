@@ -1,6 +1,6 @@
 import { html } from "lit-html";
 
-import { improListItem } from "./improListItem";
+import { improListItem } from "./ListItem";
 
 function resolveImproWinner({ point_equipe1: p1, point_equipe2: p2 }, equipe1, equipe2) {
     if (!p1 && !p2) return 'Aucun point';

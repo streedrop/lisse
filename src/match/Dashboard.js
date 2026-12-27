@@ -1,7 +1,7 @@
 import { html } from 'lit-html';
 
 import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch } from './api';
-import { interpretesListMatch } from './presences/interpretesListMatch';
+import { interpretesListMatch } from './components/InterpreteListForDashboard';
 
 const ACTIONS = {
     planifie: {

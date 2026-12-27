@@ -1,7 +1,7 @@
 import { html } from 'lit-html';
 
-import { coachCard } from './coachCard';
-import { coachListItem } from './coachListItem';
+import { coachCard } from './Card';
+import { coachListItem } from './ListItem';
 
 import { withViewToggle, itemsView } from '../components/viewToggle';
 import { saisonSection } from '../components/saisonSection';

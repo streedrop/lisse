@@ -4,12 +4,12 @@ import { breadcrumb } from '../components/breadcrumb';
 import { isStaff } from '../security/role';
 
 import { getMatch } from './api';
-import { resolveScore, resultat } from './score';
-import { matchDashboard } from './matchDashboard';
+import { resolveScore, resultat } from './components/ScoreLine';
+import { matchDashboard } from './Dashboard';
 
 import { getImprosParMatch } from '../impro/api';
-import { improsList } from '../impro/improsList';
-import { improForm } from '../impro/improForm';
+import { improsList } from '../impro/List';
+import { improForm } from '../impro/Form';
 import { getStaff } from '../staff/api';
 import { getInterpretesParEquipe } from '../interprete/api';
 

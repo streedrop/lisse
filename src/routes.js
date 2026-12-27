@@ -17,16 +17,16 @@ import { lienMain } from './main/main';
 
 import { pageMain } from './main/main';
 import { pageLogin } from './login/login';
-import { pageEcoles } from './ecoles/ecoles';
-import { pageEcole } from './ecoles/ecole';
-import { pageEquipes } from './equipes/equipes';
-import { pageEquipe } from './equipes/equipe';
-import { pageCoachs } from './coach/coachs';
-import { pageInterpretes } from './interprete/interpretes';
-import { pageTournois } from './tournoi/tournois';
-import { pageTournoi } from './tournoi/tournoi';
-import { pageMatch } from './match/match';
-import { pageStaff } from './staff/staff';
+import { pageEcoles } from './ecoles/ListPage';
+import { pageEcole } from './ecoles/DetailPage';
+import { pageEquipes } from './equipes/ListPage';
+import { pageEquipe } from './equipes/DetailPage';
+import { pageCoachs } from './coach/ListPage';
+import { pageInterpretes } from './interprete/ListPage';
+import { pageTournois } from './tournoi/ListPage';
+import { pageTournoi } from './tournoi/DetailPage';
+import { pageMatch } from './match/DetailPage';
+import { pageStaff } from './staff/ListPage';
 
 const routes = {
   '': pageMain,

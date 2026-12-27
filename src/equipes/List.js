@@ -2,8 +2,8 @@ import { html } from 'lit-html';
 
 import { partition } from '../helpers/array';
 
-import { equipeListItem } from './equipeListItem';
-import { equipeCard } from './equipeCard';
+import { equipeListItem } from './ListItem';
+import { equipeCard } from './Card';
 
 import { withViewToggle, itemsView } from '../components/viewToggle';
 import { saisonSection } from '../components/saisonSection';

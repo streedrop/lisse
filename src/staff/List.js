@@ -1,7 +1,7 @@
 import { html } from 'lit-html';
 
-import { staffCard } from './staffCard';
-import { staffListItem } from './staffListItem';
+import { staffCard } from './Card';
+import { staffListItem } from './ListItem';
 
 import { withViewToggle, itemsView } from '../components/viewToggle';
 
