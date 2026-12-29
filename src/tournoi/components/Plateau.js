@@ -8,7 +8,7 @@ import { matchListItem } from '../../match/ListItem';
 
 import { isAdmin } from '../../security/role';
 
-const HOURS = [9, 10, 11, 12, 13, 14, 15, 16]
+const HOURS = [9, 10, 11, 12, 13, 14, 15, 16, null]
 
 function addMatchButton(numero, heure){
     const hourString = `${heure} H À ${heure + 1} H`
@@ -21,22 +21,12 @@ function addMatchButton(numero, heure){
     `
 }
 
-function lunch(){
-    return html`
-        <div class="list-group-item d-flex p-0 border-black">
-            <span class="col-2 text-center p-2 text-black fw-bold border-end border-black horaire-gris roboto">12 H À 13 H</span>    
-            <span class="col-8 text-center p-2 text-black fw-bold border-end border-black horaire-gris krona">LUNCH</span>
-            <span class="col-2 text-center py-2 px-3 horaire-blanc"></span>
-        </div>
-    `
-} 
-
 function noMatch(heure){
     const hourString = `${heure} H À ${heure + 1} H`
     return html`
         <div class="list-group-item d-flex p-0 border-black">
             <span class="col-2 text-center p-2 text-black fw-bold border-end border-black horaire-gris roboto">${hourString}</span>    
-            <span class="col-8 text-center p-2 text-black fw-bold border-end border-black horaire-gris krona">PAS DE MATCH PLANIFIÉ</span>
+            <span class="col-8 text-center p-2 text-black fw-bold border-end border-black horaire-gris krona">${heure == 12 ? 'LUNCH' : 'PAS DE MATCH PLANIFIÉ'}</span>
             <span class="col-2 text-center py-2 px-3 horaire-blanc"></span>
         </div>
     `
@@ -57,15 +47,20 @@ export function plateau(numero, matchs) {
                     <span class="col-2 py-2 p-3 text-center text-black fw-bold horaire-gris krona">STATUT</span>
                 </div>
                 ${HOURS.map((h) => {
+                    //Afficher les matchs en ordre d'heure
                     if(parHeure[h])
                         return parHeure[h]?.map((match) => matchListItem(match))
                     
+                    // Si c'est le plateau sans match, n'affiche pas de rangée vide pour n'importe quelle heure
+                    // S'il n'y a pas de matchs sans heure pour ce plateau, n'affiche pas la rangée pour l'heure "null"
+                    if(!numero || h == null)
+                        return;
+                
+                    // Si admin, affiche le bouton pour ajouter un match
                     if(isAdmin())
                         return addMatchButton(numero, h);
 
-                    if(h == 12)
-                        return lunch();
-
+                    // Si pas de match, afficher la rangée "Pas de match planifié" ou "Lunch" si 12h
                     return noMatch(h);
                 }
                 )}

@@ -152,12 +152,14 @@ export function matchDashboard(match, interpretes, remplacements_potentiels, sta
             <h2>Présences</h2>
             <div class="d-flex gap-2">
                 ${interpretesListForMatch(
+                    statut,
                     withPresence(interpretes_equipe1),
                     remplacants_potentiels_1,
                     { equipe: etoiles.equipe1, arbitre: etoiles.arbitre },
                     handlersFor(1),
                 )}
                 ${interpretesListForMatch(
+                    statut,
                     withPresence(interpretes_equipe2),
                     remplacants_potentiels_2,
                     { equipe: etoiles.equipe2, arbitre: etoiles.arbitre },

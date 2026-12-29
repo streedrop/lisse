@@ -1,19 +1,22 @@
-.star {
+.star-hover {
     cursor: pointer;
 }
 
-.star-disabled {
-    opacity: 0;
+.star-hidden, .star-disabled {
     cursor: default;
 }
 
-.star-active:hover .star-fill, .star-hover:hover .star-fill {
+.star-hidden {
+    opacity: 0;
+    
+}
+
+.star-hover:hover .star-fill {
     opacity: 0.5;
     transition: opacity .15s;
 }
 
-
-.star-hover .star-fill {
+.star-fill {
     opacity: 0;
     transition: opacity .15s;
 }

@@ -48,7 +48,10 @@ export async function pageMatch({ id }) {
                 ${equipe1.nom} vs ${equipe2.nom}
             </h1>
 
-            <h2>${score.s1} : ${score.s2}</h2>
+            ${statut !== 'planifie' ?
+                html`<h2>${score.s1} : ${score.s2}</h2>`
+            : ''}
+            
             ${resultat(statut, score, equipe1, equipe2)}
 
             ${canEdit ? 
@@ -64,7 +67,9 @@ export async function pageMatch({ id }) {
                 )
             : ''}
 
-            ${improsList(impros, equipe1.nom, equipe2.nom, reloadImpros)}
+            ${(canEdit && statut === 'en_cours') || impros.length ? 
+                improsList(impros, equipe1.nom, equipe2.nom, reloadImpros)
+            : ''}
 
             ${canEdit && statut === 'en_cours' ?
                 improForm(equipe1.nom, equipe2.nom, id, impros.length + 1, reloadImpros)
