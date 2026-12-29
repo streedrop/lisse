@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent, addRemplacement } from './api';
+import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent, addRemplacement, removeRemplacement } from './api';
 import { interpretesListMatch } from './components/InterpreteListForDashboard';
 
 import { notifyError } from '../components/toastNotification.js';
@@ -65,11 +65,19 @@ export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2
     };
 
     // Si l'interprète était présent, il devient absent, sinon, il devient présent.
-    const togglePresence = async (id_interprete, is_present) => {
+    const togglePresence = async (id_interprete, is_present, is_sub) => {
         try {
-            if (is_present) await setAbsent(id, id_interprete);
-            else await setPresent(id, id_interprete);
-            await onPresenceChange(id_interprete, is_present);
+            // Si on met sub absent, retirer de la table remplacement et re-fetch les interprètes.
+            if(is_sub) {
+                await removeRemplacement(id, id_interprete);
+                await onSubChange();
+            }
+            // Si on met interprète présent/absent, c'est dans la table presence que ça se passe.
+            else {
+                if (is_present) await setAbsent(id, id_interprete);
+                else await setPresent(id, id_interprete);
+                await onPresenceChange(id_interprete, is_present);
+            }
         } catch (err) {
             notifyError("Impossible de modifier la présence.", err);
         }
@@ -92,7 +100,7 @@ export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2
     const handlersFor = (teamSlot) => ({
         onStarTeam: (id_interprete, active) => toggleEtoile(teamSlot, id_interprete, active),
         onStarArbitre: (id_interprete, active) => toggleEtoile('arbitre', id_interprete, active),
-        onPresence: (id_interprete, is_present) => togglePresence(id_interprete, is_present),
+        onPresence: (id_interprete, is_present, is_sub) => togglePresence(id_interprete, is_present, is_sub),
         onSub: (id_interprete, id_equipe) => addSub(id_interprete, id_equipe)
     });
 

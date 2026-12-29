@@ -15,11 +15,13 @@ import { getInterpretesParEcole, getInterpretesParEquipe } from '../interprete/a
 
 function withSubs(id_equipe, interpretes, remplacements) {
 
+    const withoutSubs = interpretes.filter((i) => !i.is_sub)
+
     const filteredSubs = () => remplacements
     .filter((r) => r.id_equipe === id_equipe)
     .map((r) => ({ ...r.interprete, is_sub: true }));
 
-    return [...interpretes, ...filteredSubs()];
+    return [...withoutSubs, ...filteredSubs()];
 }
 
 export async function pageMatch({ id }) {

@@ -187,3 +187,15 @@ export async function addRemplacement(id_match, id_interprete, id_equipe) {
   if (error) throw error;
   return data;
 }
+
+export async function removeRemplacement(id_match, id_interprete) {
+  const { data, error } = await supabase
+    .from('remplacement')
+    .delete()
+    .eq('id_match', id_match)
+    .eq('id_interprete', id_interprete)
+    .select();
+
+  if (error) throw error;
+  return data;
+}
