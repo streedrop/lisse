@@ -20,7 +20,7 @@ export async function getInterpretesParEquipe(id) {
 export async function getInterpretesParEcole(id, saison) {
   let query = supabase
   .from('interprete')
-  .select('*, equipe!id_equipe!inner(id_ecole, annee_saison)')
+  .select('id, prenom, nom, equipe!id_equipe!inner(id_ecole, annee_saison)')
   .eq('equipe.id_ecole', id)
   .order('prenom');
   

@@ -1,7 +1,7 @@
 import { html } from 'lit-html';
 
 import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent, addRemplacement, removeRemplacement } from './api';
-import { interpretesListMatch } from './components/InterpreteListForDashboard';
+import { interpretesListForMatch } from './components/InterpreteListForDashboard';
 
 import { notifyError } from '../components/toastNotification.js';
 
@@ -27,27 +27,32 @@ const ACTIONS = {
     },
 };
 
-export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2 }, { remplacants_potentiels_1, remplacants_potentiels_2 }, { staff, etoiles, presences, onChange, onPresenceChange, onSubChange }) {
+export function matchDashboard(match, interpretes, remplacements_potentiels, staff, etoiles, presences, handlers) {
     const { id, statut, id_stats, id_arbitre } = match;
+    const { interpretes_equipe1, interpretes_equipe2 } = interpretes;
+    const { remplacants_potentiels_1, remplacants_potentiels_2 } = remplacements_potentiels;
+    const { onMatchChange, onPresenceChange, onSubChange } = handlers;
 
     const action = ACTIONS[statut];
     if (!action) return ''; // 'termine': nothing to do
 
+    // Changement de statut: Bouton "Démarrer le match", "Terminer le match" ou "Réouvrir le match"
     const onStatusChange = async () => {
         if (action.confirm && !confirm(action.confirm)) return;
         try {
             await updateStatutMatch(id, action.next);
-            await onChange();
+            await onMatchChange();
         } catch (err) {
             notifyError('Impossible de modifier le statut du match.', err);
         }
     };
 
+    // Staff update: Changement d'arbitre ou de personne aux stats
     const onStaffUpdate = async (e) => {
         const updateFunc = e.target.name == 'id_arbitre' ? updateArbitreMatch : updateStatsStaffMatch;
         try {
             await updateFunc(id, e.target.value);
-            await onChange();
+            await onMatchChange();
         } catch (err) {
             notifyError('Impossible de modifier le staff du match.', err);
         }
@@ -58,19 +63,19 @@ export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2
         try {
             if (active) await removeEtoileMatch(id, slot);
             else await updateEtoileMatch(id, id_interprete, slot);
-            await onChange();
+            await onMatchChange();
         } catch (err) {
             notifyError("Impossible de modifier l'étoile.", err);
         }
     };
 
     // Si l'interprète était présent, il devient absent, sinon, il devient présent.
-    const togglePresence = async (id_interprete, is_present, is_sub) => {
+    const togglePresence = async (id_interprete, is_present, is_sub, teamSlot) => {
         try {
             // Si on met sub absent, retirer de la table remplacement et re-fetch les interprètes.
             if(is_sub) {
-                await removeRemplacement(id, id_interprete);
-                await onSubChange();
+                const removed = await removeRemplacement(id, id_interprete);
+                await onSubChange(teamSlot, removed.interprete);
             }
             // Si on met interprète présent/absent, c'est dans la table presence que ça se passe.
             else {
@@ -83,11 +88,11 @@ export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2
         }
     }
 
-    // Si l'interprète était présent, il devient absent, sinon, il devient présent.
-    const addSub = async (id_interprete, id_equipe) => {
+    // Ajout d'un interprète aux remplaçants de son équipe.
+    const addSub = async (id_interprete, id_equipe, teamSlot) => {
         try {
             await addRemplacement(id, id_interprete, id_equipe);
-            await onSubChange();
+            await onSubChange(teamSlot);
         } catch (err) {
             notifyError("Impossible d'ajouter le remplaçant.", err);
         }
@@ -100,8 +105,8 @@ export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2
     const handlersFor = (teamSlot) => ({
         onStarTeam: (id_interprete, active) => toggleEtoile(teamSlot, id_interprete, active),
         onStarArbitre: (id_interprete, active) => toggleEtoile('arbitre', id_interprete, active),
-        onPresence: (id_interprete, is_present, is_sub) => togglePresence(id_interprete, is_present, is_sub),
-        onSub: (id_interprete, id_equipe) => addSub(id_interprete, id_equipe)
+        onPresence: (id_interprete, is_present, is_sub) => togglePresence(id_interprete, is_present, is_sub, teamSlot),
+        onSub: (id_interprete, id_equipe) => addSub(id_interprete, id_equipe, teamSlot)
     });
 
     const staffOptions = (selected) => staff?.map((s) => html`
@@ -146,13 +151,13 @@ export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2
 
             <h2>Présences</h2>
             <div class="d-flex gap-2">
-                ${interpretesListMatch(
+                ${interpretesListForMatch(
                     withPresence(interpretes_equipe1),
                     remplacants_potentiels_1,
                     { equipe: etoiles.equipe1, arbitre: etoiles.arbitre },
                     handlersFor(1),
                 )}
-                ${interpretesListMatch(
+                ${interpretesListForMatch(
                     withPresence(interpretes_equipe2),
                     remplacants_potentiels_2,
                     { equipe: etoiles.equipe2, arbitre: etoiles.arbitre },

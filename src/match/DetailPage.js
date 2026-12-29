@@ -13,15 +13,16 @@ import { improForm } from '../impro/Form';
 import { getStaff } from '../staff/api';
 import { getInterpretesParEcole, getInterpretesParEquipe } from '../interprete/api';
 
+// Retire les subs d'avant aux interprètes et ajoute les subs actuels selon l'ID de l'équipe.
 function withSubs(id_equipe, interpretes, remplacements) {
 
     const withoutSubs = interpretes.filter((i) => !i.is_sub)
 
-    const filteredSubs = () => remplacements
+    const filteredSubs = remplacements
     .filter((r) => r.id_equipe === id_equipe)
     .map((r) => ({ ...r.interprete, is_sub: true }));
 
-    return [...withoutSubs, ...filteredSubs()];
+    return [...withoutSubs, ...filteredSubs];
 }
 
 export async function pageMatch({ id }) {
@@ -54,9 +55,9 @@ export async function pageMatch({ id }) {
                 matchDashboard(match, 
                     { interpretes_equipe1, interpretes_equipe2 },
                     { remplacants_potentiels_1, remplacants_potentiels_2 },
+                    staff, etoiles, presences, 
                     {
-                        staff, etoiles, presences, 
-                        onChange: reloadMatch,
+                        onMatchChange: reloadMatch,
                         onPresenceChange: updatePresence,
                         onSubChange: reloadSubs
                     }
@@ -83,12 +84,42 @@ export async function pageMatch({ id }) {
         draw();
     };
 
-    const reloadSubs = async () => {
-        let remplacements = await getRemplacements(id);
+    // Ajouter ou supprimer un sub: On re-fetch seulement les remplacements dans l'API et on update la liste d'interprètes
+    const reloadSubs = async (teamSlot, new_potential) => {
+        const remplacements = await getRemplacements(id);
 
-        interpretes_equipe1 = withSubs(match.id_equipe1, interpretes_equipe1, remplacements);
-        interpretes_equipe2 = withSubs(match.id_equipe2, interpretes_equipe2, remplacements);
-        
+        // Error guard
+        const equipe = teamSlot === 1 ? 1 : teamSlot === 2 ? 2 : null;
+        if (equipe === null) throw new Error("Équipe invalide");
+
+        // Variable selector
+        const id_equipe = equipe === 1 ? match.id_equipe1 : match.id_equipe2;
+        const interpretes = equipe === 1 ? interpretes_equipe1 : interpretes_equipe2;
+        let potentiels = equipe === 1 ? remplacants_potentiels_1 : remplacants_potentiels_2;
+
+        // Mettre à jour les interprètes
+        const nouveaux_interpretes = withSubs(id_equipe, interpretes, remplacements);
+
+        // Retirer les remplaçants qui sont maintenant des interprètes
+        potentiels = potentiels.filter(
+            rp => !remplacements.some(r => r.interprete.id === rp.id)
+        );
+
+        // Réajouter le sub supprimé aux remplaçants potentiels
+        if (new_potential) {
+            potentiels.push(new_potential);
+            potentiels.sort((a, b) => a.prenom.localeCompare(b.prenom, 'fr'));
+        }
+
+        // Réassigner les variables de la bonne équipe
+        if (equipe === 1) {
+            interpretes_equipe1 = nouveaux_interpretes;
+            remplacants_potentiels_1 = potentiels;
+        } else {
+            interpretes_equipe2 = nouveaux_interpretes;
+            remplacants_potentiels_2 = potentiels;
+        }
+
         draw();
     };
 
@@ -102,7 +133,7 @@ export async function pageMatch({ id }) {
     // Premier load
     [match, impros] = await Promise.all([getMatch(id), getImprosParMatch(id)]);
 
-    // Si on peut éditer, on fetch aussi ces informations
+    // Si on peut éditer, on fetch aussi les informations pour le Dashboard
     if (canEdit) {
         let remplacements;
 
@@ -116,8 +147,13 @@ export async function pageMatch({ id }) {
             getInterpretesParEcole(match.equipe2.id_ecole, match.tournoi.annee_saison),
         ]);
 
+        // Ajouter les subs actuels aux équipes
         interpretes_equipe1 = withSubs(match.id_equipe1, interpretes_equipe1, remplacements);
         interpretes_equipe2 = withSubs(match.id_equipe2, interpretes_equipe2, remplacements);
+
+        // Les remplaçants potentiels contiennent tous les interprètes de l'école (getInterpretesParEcole). Retirer ceux qui sont dans les interprètes actuels.
+        remplacants_potentiels_1 = remplacants_potentiels_1.filter(r => !interpretes_equipe1.some(i => i.id === r.id));
+        remplacants_potentiels_2 = remplacants_potentiels_2.filter(r => !interpretes_equipe2.some(i => i.id === r.id));
     }
 
     // Premier draw du container

@@ -194,7 +194,8 @@ export async function removeRemplacement(id_match, id_interprete) {
     .delete()
     .eq('id_match', id_match)
     .eq('id_interprete', id_interprete)
-    .select();
+    .select('interprete(id, prenom, nom)')
+    .single();
 
   if (error) throw error;
   return data;
