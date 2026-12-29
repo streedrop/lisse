@@ -23,8 +23,8 @@ export async function getMatch(id) {
   .from('match')
   .select(`
     *,
-    equipe1:equipe!id_equipe1(nom),
-    equipe2:equipe!id_equipe2(nom),
+    equipe1:equipe!id_equipe1(nom, id_ecole),
+    equipe2:equipe!id_equipe2(nom, id_ecole),
     tournoi(annee_saison)
   `)
   .eq('id', id)
@@ -174,5 +174,16 @@ export async function getRemplacements(id) {
 
   if (error) throw error;
 
+  return data;
+}
+
+export async function addRemplacement(id_match, id_interprete, id_equipe) {
+  const { data, error } = await supabase
+    .from('remplacement')
+    .insert({ id_match, id_interprete, id_equipe })
+    .select()
+    .single();
+
+  if (error) throw error;
   return data;
 }

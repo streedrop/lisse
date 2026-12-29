@@ -5,7 +5,7 @@ import { signIn } from '../security/auth';
 export async function pageLogin() {
     return html`
         <h1>Connexion</h1>
-        <form id="login-form" class="w-50" @submit=${onLoginSubmit}>
+        <form @submit=${onLoginSubmit} id="login-form" class="w-50">
             <div class="mb-3">
                 <label for="email" class="form-label">Courriel</label>
                 <input id="email" name="email" type="email" class="form-control" autocomplete="username" required />

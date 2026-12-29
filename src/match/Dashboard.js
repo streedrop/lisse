@@ -1,6 +1,6 @@
 import { html } from 'lit-html';
 
-import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent } from './api';
+import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent, addRemplacement } from './api';
 import { interpretesListMatch } from './components/InterpreteListForDashboard';
 
 import { notifyError } from '../components/toastNotification.js';
@@ -27,7 +27,7 @@ const ACTIONS = {
     },
 };
 
-export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, etoiles, presences, onChange, onPresenceChange }) {
+export function matchDashboard(match, { interpretes_equipe1, interpretes_equipe2 }, { remplacants_potentiels_1, remplacants_potentiels_2 }, { staff, etoiles, presences, onChange, onPresenceChange, onSubChange }) {
     const { id, statut, id_stats, id_arbitre } = match;
 
     const action = ACTIONS[statut];
@@ -75,13 +75,25 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
         }
     }
 
-    // Une fonction qui définira en BD l'étoile (1/2), 
+    // Si l'interprète était présent, il devient absent, sinon, il devient présent.
+    const addSub = async (id_interprete, id_equipe) => {
+        try {
+            await addRemplacement(id, id_interprete, id_equipe);
+            await onSubChange();
+        } catch (err) {
+            notifyError("Impossible d'ajouter le remplaçant.", err);
+        }
+    }
+
+    // Une fonction qui définira en BD l'étoile (1 ou 2), 
     // Une fonction qui définira en BD l'étoile de l'arbitre,
     // Une fonction qui change l'état de présence d'un interprète
+    // Une fonction qui ajoute un sub au match
     const handlersFor = (teamSlot) => ({
         onStarTeam: (id_interprete, active) => toggleEtoile(teamSlot, id_interprete, active),
         onStarArbitre: (id_interprete, active) => toggleEtoile('arbitre', id_interprete, active),
         onPresence: (id_interprete, is_present) => togglePresence(id_interprete, is_present),
+        onSub: (id_interprete, id_equipe) => addSub(id_interprete, id_equipe)
     });
 
     const staffOptions = (selected) => staff?.map((s) => html`
@@ -125,15 +137,16 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
             </div>
 
             <h2>Présences</h2>
-            <div class="d-flex">
-                
+            <div class="d-flex gap-2">
                 ${interpretesListMatch(
                     withPresence(interpretes_equipe1),
+                    remplacants_potentiels_1,
                     { equipe: etoiles.equipe1, arbitre: etoiles.arbitre },
                     handlersFor(1),
                 )}
                 ${interpretesListMatch(
                     withPresence(interpretes_equipe2),
+                    remplacants_potentiels_2,
                     { equipe: etoiles.equipe2, arbitre: etoiles.arbitre },
                     handlersFor(2)
                 )}

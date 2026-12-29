@@ -85,19 +85,42 @@ function presenceItem(interprete, { isTeamStar, isArbitreStar, onStarTeam, onSta
 }
 
 // Reçoit les interprètes, l'étoile de l'équipe et l'étoile de l'arbitre, et les deux fonctions pour toggle les étoiles
-export function interpretesListMatch(interpretes, etoiles, { onStarTeam, onStarArbitre, onPresence }) {
+export function interpretesListMatch(interpretes, remplacants_potentiels, etoiles, { onStarTeam, onStarArbitre, onPresence, onSub }) {
     return html`
-        <div class="list-group w-50">
-            ${interpretes.map((i) => presenceItem(i, {
-                isTeamStar: etoiles.equipe === i.id,
-                isArbitreStar: etoiles.arbitre === i.id,
-                onStarTeam,
-                onStarArbitre,
-                onPresence
-            }))}
-            <!--TODO-->
-            <div class="list-group-item">
-                <p class="mb-0">Ajouter un remplaçant</p>
+        <div class="w-50">
+            <div class="list-group">
+                ${interpretes.map((i) => presenceItem(i, {
+                    isTeamStar: etoiles.equipe === i.id,
+                    isArbitreStar: etoiles.arbitre === i.id,
+                    onStarTeam,
+                    onStarArbitre,
+                    onPresence
+                }))}
+            </div>
+            <div class="accordion mt-3" id="remplacant-${interpretes[0].id_equipe}">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#remplacant-${interpretes[0].id_equipe}-1" aria-expanded="true" aria-controls="collapseOne">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-plus-lg me-3" aria-hidden="true"></i>
+                                <span class="fw-bold">Ajouter un(e) remplaçant(e)</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div id="remplacant-${interpretes[0].id_equipe}-1" class="accordion-collapse collapse show" data-bs-parent="#remplacant-${interpretes[0].id_equipe}">
+                        <div class="accordion-body">
+                            <form @submit=${(e) => { e.preventDefault(); onSub(e.target.id_interprete.value, interpretes[0].id_equipe) }}>
+                                <select class="form-select mb-3" id="interprete" name="id_interprete" required>
+                                    <option value="" selected disabled>Sélectionnez...</option>
+                                    ${remplacants_potentiels?.map((s) => html`
+                                        <option value="${s.id}">${s.prenom} ${s.nom}</option>
+                                    `)}
+                                </select>
+                                <button type="submit" class="btn btn-primary">Ajouter à la liste</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     `;

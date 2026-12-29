@@ -11,7 +11,16 @@ import { getImprosParMatch } from '../impro/api';
 import { improsList } from '../impro/List';
 import { improForm } from '../impro/Form';
 import { getStaff } from '../staff/api';
-import { getInterpretesParEquipe } from '../interprete/api';
+import { getInterpretesParEcole, getInterpretesParEquipe } from '../interprete/api';
+
+function withSubs(id_equipe, interpretes, remplacements) {
+
+    const filteredSubs = () => remplacements
+    .filter((r) => r.id_equipe === id_equipe)
+    .map((r) => ({ ...r.interprete, is_sub: true }));
+
+    return [...interpretes, ...filteredSubs()];
+}
 
 export async function pageMatch({ id }) {
     const container = document.createElement('div'); // only the container gets redrawn on changes
@@ -22,6 +31,8 @@ export async function pageMatch({ id }) {
     let interpretes_equipe1 = null;
     let interpretes_equipe2 = null;
     let presences = null;
+    let remplacants_potentiels_1 = null;
+    let remplacants_potentiels_2 = null;
 
     // Draws from the variables above
     const draw = () => {
@@ -38,11 +49,16 @@ export async function pageMatch({ id }) {
             ${resultat(statut, score, equipe1, equipe2)}
 
             ${canEdit ? 
-                matchDashboard(match, interpretes_equipe1, interpretes_equipe2, {
-                    staff, etoiles, presences,
-                    onChange: reloadMatch,
-                    onPresenceChange: updatePresence,
-                })
+                matchDashboard(match, 
+                    { interpretes_equipe1, interpretes_equipe2 },
+                    { remplacants_potentiels_1, remplacants_potentiels_2 },
+                    {
+                        staff, etoiles, presences, 
+                        onChange: reloadMatch,
+                        onPresenceChange: updatePresence,
+                        onSubChange: reloadSubs
+                    }
+                )
             : ''}
 
             ${improsList(impros, equipe1.nom, equipe2.nom, reloadImpros)}
@@ -65,6 +81,15 @@ export async function pageMatch({ id }) {
         draw();
     };
 
+    const reloadSubs = async () => {
+        let remplacements = await getRemplacements(id);
+
+        interpretes_equipe1 = withSubs(match.id_equipe1, interpretes_equipe1, remplacements);
+        interpretes_equipe2 = withSubs(match.id_equipe2, interpretes_equipe2, remplacements);
+        
+        draw();
+    };
+
     // Modifier les présences: redraw sans nouvel appel à l'API
     const updatePresence = (id_interprete, is_present) => {
         if (is_present) presences.delete(id_interprete);
@@ -77,22 +102,20 @@ export async function pageMatch({ id }) {
 
     // Si on peut éditer, on fetch aussi ces informations
     if (canEdit) {
-        let remplacements = null;
+        let remplacements;
 
-        [staff, interpretes_equipe1, interpretes_equipe2, presences, remplacements] = await Promise.all([
+        [staff, interpretes_equipe1, interpretes_equipe2, presences, remplacements, remplacants_potentiels_1, remplacants_potentiels_2] = await Promise.all([
             getStaff(match.tournoi.annee_saison),
             getInterpretesParEquipe(match.id_equipe1),
             getInterpretesParEquipe(match.id_equipe2),
             getPresencesForMatch(id),
-            getRemplacements(id)
+            getRemplacements(id),
+            getInterpretesParEcole(match.equipe1.id_ecole, match.tournoi.annee_saison),
+            getInterpretesParEcole(match.equipe2.id_ecole, match.tournoi.annee_saison),
         ]);
 
-        const filteredSubs = (id_equipe) => remplacements
-            .filter((r) => r.id_equipe === id_equipe)
-            .map((r) => ({ ...r.interprete, is_sub: true }));
-
-        interpretes_equipe1 = [...interpretes_equipe1, ...filteredSubs(match.id_equipe1)];
-        interpretes_equipe2 = [...interpretes_equipe2, ...filteredSubs(match.id_equipe2)];
+        interpretes_equipe1 = withSubs(match.id_equipe1, interpretes_equipe1, remplacements);
+        interpretes_equipe2 = withSubs(match.id_equipe2, interpretes_equipe2, remplacements);
     }
 
     // Premier draw du container
