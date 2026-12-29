@@ -3,7 +3,7 @@ import { html } from "lit-html";
 import { getHourInt } from "../helpers/date";
 
 export function matchListItem(match) {
-    const { id, equipe1, equipe2, heure_debut, statut, plateau } = match;
+    const { id, equipe1, equipe2, heure_debut, statut } = match;
 
     const hourInt = getHourInt(heure_debut)
     const hourString = hourInt ? `${hourInt} H À ${hourInt + 1} H` : `?`

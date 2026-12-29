@@ -8,13 +8,22 @@ import { createMatch } from "./api";
 import { equipePicker } from "./components/FormEquipePicker";
 import { getEquipesParSaison } from "../equipes/api";
 import { notifyError, notifySuccess } from "../components/toastNotification";
+import { formatTime } from "../helpers/date";
 
 export async function matchForm(id_tournoi, annee, onChange){
 
     function onShow(e) {
         // relatedTarget is the element that opened the modal
         const plateau = e.relatedTarget?.dataset.plateau ?? '';
+        
         e.target.querySelector('#plateau').value = plateau;
+        e.target.querySelector('#plateau').disabled = Boolean(plateau);
+        
+        const heure_debut = e.relatedTarget?.dataset.heure ?? '';
+
+        e.target.querySelector('#heure_debut').value = formatTime(heure_debut);
+        e.target.querySelector('#heure_debut').disabled = Boolean(heure_debut);
+        
     }
 
     async function onSubmit(e) {
@@ -68,14 +77,14 @@ export async function matchForm(id_tournoi, annee, onChange){
                             <label class="form-label" for="heure_debut">Heure</label>
                             <select class="form-select" id="heure_debut" name="heure_debut" aria-label="Heure">
                                 <option selected value="">À définir</option>
-                                <option value="09:00">9h</option>
-                                <option value="10:00">10h</option>
-                                <option value="11:00">11h</option>
-                                <option value="12:00">12h</option>
-                                <option value="13:00">13h</option>
-                                <option value="14:00">14h</option>
-                                <option value="15:00">15h</option>
-                                <option value="16:00">16h</option>
+                                <option value="09:00">9h à 10h</option>
+                                <option value="10:00">10h à 11h</option>
+                                <option value="11:00">11h à 12h</option>
+                                <option value="12:00">12h à 13h</option>
+                                <option value="13:00">13h à 14h</option>
+                                <option value="14:00">14h à 15h</option>
+                                <option value="15:00">15h à 16h</option>
+                                <option value="16:00">16h à 17h</option>
                             </select>
                         </div>
                         <div>

@@ -12,3 +12,9 @@ export function getHourInt(valeur) {
     const [h] = valeur.split(":");
     return parseInt(h);
 }
+
+export function formatTime(hourInt) {
+    if(!hourInt) return "";
+
+    return `${String(hourInt).padStart(2, '0')}:00`;
+}

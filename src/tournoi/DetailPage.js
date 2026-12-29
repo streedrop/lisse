@@ -10,35 +10,11 @@ import { formatDate } from '../helpers/date';
 import { partition } from '../helpers/array';
 
 import { getMatchsParTournoi } from '../match/api';
-import { matchListItem } from '../match/ListItem';
 import { matchForm } from '../match/Form';
 
 import { isAdmin } from '../security/role';
 import { adminOnly } from '../components/roleOnly';
-
-function plateau(numero, matchs) {
-    // Aucun match ? Si admin, affiche seulement si plateau 1 ou 2.
-    if (!matchs.length && (!isAdmin() || !numero)) return;
-    return html`
-        <div class="col-8">
-            <div class="list-group rounded-0">
-                <div class="list-group-item d-flex p-0 border-black">
-                    <span class="col-2 p-2 text-center text-black fw-bold border-end border-black horaire-gris krona">HEURE</span>
-                    <span class="col-8 py-2 text-center text-black fw-bold border-end border-black krona plateau-${numero ?? 'inconnu'}">PLATEAU ${numero ?? 'INCONNU'}</span>
-                    <span class="col-2 py-2 p-3 text-center text-black fw-bold horaire-gris krona">STATUT</span>
-                </div>
-                ${matchs.map((match) => matchListItem(match))}
-                ${numero && adminOnly(
-                    html`
-                        <div role="button" tabindex="0" class="list-group-item list-group-item-action d-flex p-0 border-black match" data-bs-toggle="modal" data-bs-target="#matchForm" data-plateau="${numero}">
-                            <span class="col-12 text-center p-2 text-black fw-bold horaire-gris roboto">Ajouter un match...</span>
-                        </div>
-                    `
-                )}
-            </div>
-        </div>
-    `
-}
+import { plateau } from './components/Plateau';
 
 export async function pageTournoi({ id }){
     const { annee_saison, numero, date, ecole_hote } = await getTournoi(id);
