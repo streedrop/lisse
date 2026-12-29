@@ -49,6 +49,8 @@ Les permissions sont cumulatives : un rôle a aussi accès à tout ce qui est li
 | impro | staff | anon | staff | staff |
 | interprete | X | staff | X | X |
 | match | admin | anon | staff | X |
+| presence | staff | staff | X | staff |
+| remplacement | staff | X | X | X |
 | saison | X | anon | X | X |
 | staff | X | auth | X | X |
 | staff_saison | X | auth | X | X |

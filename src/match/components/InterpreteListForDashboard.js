@@ -20,6 +20,22 @@ const starButton = ({ active, disabled, onClick, arbitre = false }) => html`
     </span>
 `;
 
+function presenceButton ({ is_present, onClick }) {
+    if(is_present) {
+        return html`
+            <button type="button" class="btn btn-success btn-sm d-flex gap-2" @click=${onClick}>
+                <i class="bi bi-person-check" aria-hidden="true"></i><span>Présent(e)</span>
+            </button>
+        `
+    }
+
+    return html`
+        <button type="button" class="btn btn-danger btn-sm d-flex gap-2" @click=${onClick}>
+            <i class="bi bi-person-x" aria-hidden="true"></i><span>Absent(e)</span>
+        </button>
+    `
+} 
+
 /**
  * ListItem d'un interprète dans la feuille de match. Isolé de InterpreteListItem car contient beaucoup + de fonctionnalités
  * 
@@ -31,40 +47,45 @@ const starButton = ({ active, disabled, onClick, arbitre = false }) => html`
  * @returns Petite étoile cliquable pour feuille de match.
  */ 
 // Interprète, si l'interprète est l'étoile de l'équipe, si l'interprète est l'étoile de l'arbitre, toggle étoile équipe, toggle étoile arbitre
-function presenceItem(interprete, { isTeamStar, isArbitreStar, onStarTeam, onStarArbitre }) {
-    const { id, is_cap, prenom, nom, numero } = interprete;
+function presenceItem(interprete, { isTeamStar, isArbitreStar, onStarTeam, onStarArbitre, onPresence }) {
+    const { id, is_cap, prenom, nom, numero, is_present, is_sub } = interprete;
 
     return html`
-        <div class="list-group-item d-flex gap-3">
-            <span class="${is_cap ? '' : 'invisible'}">(C)</span>
-            <span class="fw-bold">${prenom} ${nom}</span>
-            <span class="text-secondary">${numero ? `#${numero}` : ''}</span>
-
-            <div class="d-flex flex-grow-1 gap-3 justify-content-end align-items-center">
-                ${starButton({
-                    active: isTeamStar,
-                    disabled: isArbitreStar,
-                    onClick: () => onStarTeam(id, isTeamStar),
-                })}
-                ${starButton({
-                    active: isArbitreStar,
-                    disabled: isTeamStar,
-                    onClick: () => onStarArbitre(id, isArbitreStar),
-                    arbitre: true,
-                })}
-                <button type="button" class="btn btn-success btn-sm d-flex gap-2">
-                    <i class="bi bi-person-check" aria-hidden="true"></i><span>Présent(e)</span>
-                </button>
-                <button type="button" class="btn btn-danger btn-sm d-flex gap-2">
-                    <i class="bi bi-person-x" aria-hidden="true"></i><span>Absent(e)</span>
-                </button>
+        <div class="list-group-item">
+            <div class="row align-items-center">
+                <div class="col-8">
+                    <div class="row">
+                        <span class="col-2 text-center">${is_cap ? '(C)' : is_sub ? '(S)' : ''}</span>
+                        <div class="col-10 d-flex gap-3">
+                            <span class="fw-bold">${prenom} ${nom}</span>
+                            <span class="text-secondary">${numero ? `#${numero}` : ''}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4 d-flex gap-3 justify-content-end align-items-center">
+                    ${starButton({
+                        active: isTeamStar,
+                        disabled: isArbitreStar,
+                        onClick: () => onStarTeam(id, isTeamStar),
+                    })}
+                    ${starButton({
+                        active: isArbitreStar,
+                        disabled: isTeamStar,
+                        onClick: () => onStarArbitre(id, isArbitreStar),
+                        arbitre: true,
+                    })}
+                    ${presenceButton({
+                        is_present,
+                        onClick: () => onPresence(id, is_present)
+                    })}
+                </div>
             </div>
         </div>
     `;
 }
 
 // Reçoit les interprètes, l'étoile de l'équipe et l'étoile de l'arbitre, et les deux fonctions pour toggle les étoiles
-export function interpretesListMatch(interpretes, etoiles, { onStarTeam, onStarArbitre }) {
+export function interpretesListMatch(interpretes, etoiles, { onStarTeam, onStarArbitre, onPresence }) {
     return html`
         <div class="list-group w-50">
             ${interpretes.map((i) => presenceItem(i, {
@@ -72,7 +93,12 @@ export function interpretesListMatch(interpretes, etoiles, { onStarTeam, onStarA
                 isArbitreStar: etoiles.arbitre === i.id,
                 onStarTeam,
                 onStarArbitre,
+                onPresence
             }))}
+            <!--TODO-->
+            <div class="list-group-item">
+                <p class="mb-0">Ajouter un remplaçant</p>
+            </div>
         </div>
     `;
 }

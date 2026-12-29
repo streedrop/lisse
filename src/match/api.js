@@ -130,3 +130,49 @@ export async function removeEtoileMatch(id, etoile) {
   if (data.length === 0) throw new Error('Mise à jour refusée ou match introuvable');
   return data[0];
 }
+
+export async function getPresencesForMatch(id) {
+  const { data, error } = await supabase
+    .from('presence')
+    .select('id_interprete')
+    .eq('id_match', id);
+
+  if (error) throw error;
+
+  return new Set(data.map((p) => p.id_interprete));
+}
+
+export async function setPresent(id_match, id_interprete) {
+  const { data, error } = await supabase
+    .from('presence')
+    .insert({ id_match, id_interprete })
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+}
+
+export async function setAbsent(id_match, id_interprete) {
+  const { data, error } = await supabase
+    .from('presence')
+    .delete()
+    .eq('id_match', id_match)
+    .eq('id_interprete', id_interprete)
+    .select();
+
+  if (error) throw error;
+  if (data.length === 0) throw new Error('Suppression refusée ou présence introuvable');
+  return data[0];
+}
+
+export async function getRemplacements(id) {
+  const { data, error } = await supabase
+    .from('remplacement')
+    .select('id_equipe, interprete:interprete!id_interprete(*)')
+    .eq('id_match', id);
+
+  if (error) throw error;
+
+  return data;
+}

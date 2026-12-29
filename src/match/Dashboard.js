@@ -1,7 +1,9 @@
 import { html } from 'lit-html';
 
-import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch } from './api';
+import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent } from './api';
 import { interpretesListMatch } from './components/InterpreteListForDashboard';
+
+import { notifyError } from '../components/toastNotification.js';
 
 const ACTIONS = {
     planifie: {
@@ -25,20 +27,19 @@ const ACTIONS = {
     },
 };
 
-export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, etoiles, onChange }) {
+export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, { staff, etoiles, presences, onChange, onPresenceChange }) {
     const { id, statut, id_stats, id_arbitre } = match;
 
     const action = ACTIONS[statut];
     if (!action) return ''; // 'termine': nothing to do
 
-    const onClick = async () => {
+    const onStatusChange = async () => {
         if (action.confirm && !confirm(action.confirm)) return;
         try {
             await updateStatutMatch(id, action.next);
             await onChange();
         } catch (err) {
-            console.error(err);
-            alert('Impossible de modifier le statut du match.');
+            notifyError('Impossible de modifier le statut du match.', err);
         }
     };
 
@@ -48,8 +49,7 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
             await updateFunc(id, e.target.value);
             await onChange();
         } catch (err) {
-            console.error(err);
-            alert('Impossible de modifier le staff du match.');
+            notifyError('Impossible de modifier le staff du match.', err);
         }
     }
 
@@ -60,25 +60,38 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
             else await updateEtoileMatch(id, id_interprete, slot);
             await onChange();
         } catch (err) {
-            console.error(err);
-            alert("Impossible de modifier l'étoile.");
+            notifyError("Impossible de modifier l'étoile.", err);
         }
     };
 
+    // Si l'interprète était présent, il devient absent, sinon, il devient présent.
+    const togglePresence = async (id_interprete, is_present) => {
+        try {
+            if (is_present) await setAbsent(id, id_interprete);
+            else await setPresent(id, id_interprete);
+            await onPresenceChange(id_interprete, is_present);
+        } catch (err) {
+            notifyError("Impossible de modifier la présence.", err);
+        }
+    }
+
     // Une fonction qui définira en BD l'étoile (1/2), 
     // Une fonction qui définira en BD l'étoile de l'arbitre,
-    // (éventuellement) Fonction(s) pour les présences 
+    // Une fonction qui change l'état de présence d'un interprète
     const handlersFor = (teamSlot) => ({
         onStarTeam: (id_interprete, active) => toggleEtoile(teamSlot, id_interprete, active),
         onStarArbitre: (id_interprete, active) => toggleEtoile('arbitre', id_interprete, active),
+        onPresence: (id_interprete, is_present) => togglePresence(id_interprete, is_present),
     });
 
     const staffOptions = (selected) => staff?.map((s) => html`
         <option value="${s.id}" ?selected=${s.id == selected}>${s.prenom} ${s.nom}</option>
     `);
 
+    const withPresence = (interpretes) => interpretes.map((i) => ({ ...i, is_present: presences.has(i.id) }));
+
     return html`
-    <div class="card">
+    <div class="card mb-3">
         <div class="card-body">
             <h3 class="card-title">Feuille de match - Section staff</h3>
 
@@ -105,7 +118,7 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
                 </div>
                 
 
-                <button type="button" class="btn ${action.btnClass} d-flex mx-auto gap-2" @click=${onClick}>
+                <button type="button" class="btn ${action.btnClass} d-flex mx-auto gap-2" @click=${onStatusChange}>
                     <i class="bi bi-${action.icon}" aria-hidden="true"></i>
                     <span>${action.label}</span>
                 </button>
@@ -115,12 +128,12 @@ export function matchDashboard(match, interpretes_equipe1, interpretes_equipe2, 
             <div class="d-flex">
                 
                 ${interpretesListMatch(
-                    interpretes_equipe1,
+                    withPresence(interpretes_equipe1),
                     { equipe: etoiles.equipe1, arbitre: etoiles.arbitre },
-                    handlersFor(1)
+                    handlersFor(1),
                 )}
                 ${interpretesListMatch(
-                    interpretes_equipe2,
+                    withPresence(interpretes_equipe2),
                     { equipe: etoiles.equipe2, arbitre: etoiles.arbitre },
                     handlersFor(2)
                 )}
