@@ -13,6 +13,9 @@ import { improForm } from '../impro/Form';
 import { getStaff } from '../staff/api';
 import { getInterpretesParEcole, getInterpretesParEquipe } from '../interprete/api';
 
+import { publicUrl } from '../photo';
+import { getHourInt, formatTime, formatDate } from '../helpers/date';
+
 // Retire les subs d'avant aux interprètes et ajoute les subs actuels selon l'ID de l'équipe.
 function withSubs(id_equipe, interpretes, remplacements) {
 
@@ -27,6 +30,9 @@ function withSubs(id_equipe, interpretes, remplacements) {
 
 export async function pageMatch({ id }) {
     const container = document.createElement('div'); // only the container gets redrawn on changes
+
+    container.style.display = 'contents';
+
     const canEdit = isStaff();
 
     let match, impros;
@@ -39,18 +45,41 @@ export async function pageMatch({ id }) {
 
     // Draws from the variables above
     const draw = () => {
-        const { equipe1, equipe2, statut, etoiles } = match;
+        const { equipe1, equipe2, statut, heure_debut, plateau, etoiles } = match;
+        const { date } = match.tournoi;
         const score = resolveScore(impros);
 
         render(html`
-            <h1>
-                ${statut === 'en_cours' ? html`<span class="badge text-bg-danger">En cours</span>` : ''}
-                ${equipe1.nom} vs ${equipe2.nom}
-            </h1>
+            <div class="card">
+                <div class="card-body row align-items-center p-0">
+                    <div class="col-2 d-flex flex-column gap-3">
+                        <img src="${publicUrl('equipe', equipe1.photo)}" class="card-img" alt="${equipe1.nom}" 
+                            style="height: 175px; object-fit: cover; object-position: middle;">
+                    </div>
 
-            ${statut !== 'planifie' ?
-                html`<h2>${score.s1} : ${score.s2}</h2>`
-            : ''}
+                    <h4 class="col-2 card-title">${equipe1.nom}</h4>
+                    <h1 class="col-1 text-center">${statut !== 'planifie' ? score.s1 : ''}</h1>
+                    <div class="col-2 d-flex flex-column gap-3 align-items-center">
+                        ${statut === 'planifie' ? html`
+                            <span class="badge text-bg-warning">Planifié</span>
+                            <span class="badge text-bg-secondary">${formatTime(getHourInt(heure_debut))}, Plateau ${plateau}</span>
+                            <span>${formatDate(date)}</span>
+                        ` : ''}
+                        ${statut === 'en_cours' ? html`
+                            <span class="badge text-bg-danger">En cours</span>
+                            <span>${impros.length} impros jouées</span>
+                        ` : ''}
+                        ${statut === 'termine' ? html`<span class="badge text-bg-success">Final</span>` : ''}
+                    </div>
+                    <h1 class="col-1 text-center">${statut !== 'planifie' ? score.s2 : ''}</h1>
+                    <h4 class="col-2 card-title text-end">${equipe2.nom}</h4>
+                    <div class="col-2">
+                        <img src="${publicUrl('equipe', equipe2.photo)}" class="card-img" alt="${equipe2.nom}" 
+                            style="height: 175px; object-fit: cover; object-position: middle;">
+                    </div>
+                    
+                </div>
+            </div>
             
             ${resultat(statut, score, equipe1, equipe2)}
 

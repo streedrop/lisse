@@ -22,4 +22,4 @@ function texteResultat(statut, { s1, s2 }, equipe1, equipe2) {
         : `Victoire de ${scoreGagnant} à ${scorePerdant} pour ${gagnant.nom}`;
 }
 
-export const resultat = (statut, score, equipe1, equipe2) => html`<p>${texteResultat(statut, score, equipe1, equipe2)}</p>`;
+export const resultat = (statut, score, equipe1, equipe2) => html`<span>${texteResultat(statut, score, equipe1, equipe2)}</span>`;

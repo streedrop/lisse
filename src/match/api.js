@@ -23,9 +23,9 @@ export async function getMatch(id) {
   .from('match')
   .select(`
     *,
-    equipe1:equipe!id_equipe1(nom, id_ecole),
-    equipe2:equipe!id_equipe2(nom, id_ecole),
-    tournoi(annee_saison)
+    equipe1:equipe!id_equipe1(nom, id_ecole, photo),
+    equipe2:equipe!id_equipe2(nom, id_ecole, photo),
+    tournoi(annee_saison, date)
   `)
   .eq('id', id)
   .single();
