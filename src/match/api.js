@@ -58,6 +58,11 @@ export async function createMatch(match) {
   return data;
 }
 
+export async function deleteMatch(id) {
+  const { error } = await supabase.from('match').delete().eq('id', id);
+  if (error) throw error;
+}
+
 export async function updateStatutMatch(id, statut) {
   const { data, error } = await supabase
     .from('match')

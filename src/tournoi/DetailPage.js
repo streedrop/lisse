@@ -28,11 +28,11 @@ export async function pageTournoi({ id }){
         const [p1, p2] = partition(avecPlateau, (m) => m.plateau == 1);
         return html`
             <div class="d-flex gap-2 my-4 flex-wrap">
-                ${plateau(1, p1)}
+                ${plateau(1, p1, refresh)}
 
-                ${plateau(2, p2)}
+                ${plateau(2, p2, refresh)}
 
-                ${plateau(null, pVide)}
+                ${plateau(null, pVide, refresh)}
             </div>
         `;
     };

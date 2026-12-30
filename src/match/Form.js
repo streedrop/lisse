@@ -28,17 +28,16 @@ export async function matchForm(id_tournoi, annee, onChange){
 
     async function onSubmit(e) {
         e.preventDefault();
-        const data = new FormData(e.target);
-
-        const textOrNull = (name) => data.get(name)?.trim() || null;
+        const form = e.target;
+        const data = new FormData(form);
 
         const match = {
             id_tournoi,
             id_equipe1: data.get('id_equipe1'),
             id_equipe2: data.get('id_equipe2'),
-            heure_debut: textOrNull('heure_debut'),
+            heure_debut: form.elements.heure_debut.value || null,
             statut: 'planifie',
-            plateau: textOrNull('plateau')
+            plateau: form.elements.plateau.value || null,
         };
 
         try {

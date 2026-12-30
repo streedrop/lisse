@@ -1,9 +1,11 @@
 import { html, render } from 'lit-html';
 
 function refreshableEquipeSelects(equipes) {
-    const options = equipes.map((e) => html`<option value="${e.id}">${e.nom ?? e.ecole.nom}</option>`);
+    const options = equipes.map((e) => html`
+        <option value="${e.id}">${e.nom ?? e.ecole.nom}</option>
+    `);
 
-    return html`
+    const template = html`
         <div>
             <label class="form-label" for="equipe1">Équipe 1</label>
             <select class="form-select" id="equipe1" name="id_equipe1" required>
@@ -19,6 +21,8 @@ function refreshableEquipeSelects(equipes) {
             </select>
         </div>
     `;
+
+    return template;
 }
 
 export function equipePicker({ cad, juv }) {
@@ -28,8 +32,32 @@ export function equipePicker({ cad, juv }) {
 
     const refresh = (equipes) => {
         render(refreshableEquipeSelects(equipes), equipeSelectsContainer);
-        equipeSelectsContainer.querySelectorAll('select').forEach((s) => { s.selectedIndex = 0; });
-    }
+
+        const [select1, select2] = equipeSelectsContainer.querySelectorAll('select');
+
+        const updateOptions = () => {
+            [...select1.options].forEach(option => {
+                if (option.value) {
+                    option.disabled = option.value === select2.value;
+                }
+            });
+
+            [...select2.options].forEach(option => {
+                if (option.value) {
+                    option.disabled = option.value === select1.value;
+                }
+            });
+        };
+
+        select1.addEventListener('change', updateOptions);
+        select2.addEventListener('change', updateOptions);
+
+        select1.selectedIndex = 0;
+        select2.selectedIndex = 0;
+
+        updateOptions();
+    };
+    
     refresh(cad); // Cadet is checked by default
 
     const onChange = (e) => refresh(e.target.value === 'cadet' ? cad : juv);
