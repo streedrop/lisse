@@ -29,6 +29,7 @@ import { pageTournois } from './tournoi/ListPage';
 import { pageTournoi } from './tournoi/DetailPage';
 import { pageMatch } from './match/DetailPage';
 import { pageStaff } from './staff/ListPage';
+import { pageSaison } from './saison/Page.js';
 import { notifyError } from './components/toastNotification.js';
 
 const routes = {
@@ -46,6 +47,7 @@ const routes = {
   'tournoi' : pageTournoi,
   'match' : pageMatch,
   'staff' : pageStaff,
+  'saison': pageSaison,
 };
 
 let lastRenderId = 0;

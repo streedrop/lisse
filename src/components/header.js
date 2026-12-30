@@ -52,6 +52,7 @@ export function header(state) {
                                 ${navLink('#/coachs', 'Coachs', 'coach')}
                                 ${navLink('#/interpretes', 'Interprètes', 'interprete')}
                                 ${navLink('#/tournois', 'Tournois', 'tournoi')}
+                                ${navLink('#/saison', 'Saison', 'saison')}
                             </div>
                         </div>` : ''
                     }

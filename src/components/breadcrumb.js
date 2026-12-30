@@ -7,6 +7,7 @@ const PAGES = new Map([
     ['coachs', 'Coachs'],
     ['interpretes', 'Interprètes'],
     ['tournois', 'Tournois'],
+    ['saison', 'Saison']
 ])
 
 export function breadcrumb(path = [], current) {
