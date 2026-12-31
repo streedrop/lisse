@@ -1,9 +1,9 @@
 import { html } from 'lit-html';
 
-import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent, addRemplacement, removeRemplacement } from './api';
-import { interpretesListForMatch } from './components/InterpreteListForDashboard';
+import { updateArbitreMatch, updateStatsStaffMatch, updateStatutMatch, updateEtoileMatch, removeEtoileMatch, setPresent, setAbsent, addRemplacement, removeRemplacement } from '../api.js';
+import { interpretesListForMatch } from './components/InterpreteList.js';
 
-import { notifyError } from '../components/toastNotification.js';
+import { notifyError } from '../../components/toastNotification.js';
 
 const ACTIONS = {
     planifie: {
@@ -27,11 +27,9 @@ const ACTIONS = {
     },
 };
 
-export function matchDashboard(match, interpretes, remplacements_potentiels, staff, etoiles, presences, handlers) {
-    const { id, statut, id_stats, id_arbitre } = match;
-    const { interpretes1, interpretes2 } = interpretes;
-    const { remplacants_potentiels_1, remplacants_potentiels_2 } = remplacements_potentiels;
-    const { onMatchChange, onPresenceChange, onSubChange } = handlers;
+export function matchDashboard(match, handlers) {
+    const { id, statut, staff, etoiles } = match;
+    const { onMatchChange, onDashboardChange, onPresenceChange, onSubChange } = handlers;
 
     const action = ACTIONS[statut];
     if (!action) return ''; // 'termine': nothing to do
@@ -52,18 +50,18 @@ export function matchDashboard(match, interpretes, remplacements_potentiels, sta
         const updateFunc = e.target.name == 'id_arbitre' ? updateArbitreMatch : updateStatsStaffMatch;
         try {
             await updateFunc(id, e.target.value);
-            await onMatchChange();
+            await onDashboardChange();
         } catch (err) {
             notifyError('Impossible de modifier le staff du match.', err);
         }
     }
 
     // Si l'interprète avait déjà l'étoile, retirer l'étoile, sinon, lui ajouter.
-    const toggleEtoile = async (slot, id_interprete, active) => {
+    const toggleEtoile = async (teamSlot, id_interprete, active) => {
         try {
-            if (active) await removeEtoileMatch(id, slot);
-            else await updateEtoileMatch(id, id_interprete, slot);
-            await onMatchChange();
+            if (active) await removeEtoileMatch(teamSlot);
+            else await updateEtoileMatch(id, id_interprete, teamSlot);
+            await onDashboardChange();
         } catch (err) {
             notifyError("Impossible de modifier l'étoile.", err);
         }
@@ -109,11 +107,9 @@ export function matchDashboard(match, interpretes, remplacements_potentiels, sta
         onSub: (id_interprete, id_equipe) => addSub(id_interprete, id_equipe, teamSlot)
     });
 
-    const staffOptions = (selected) => staff?.map((s) => html`
+    const staffOptions = (selected) => staff.liste?.map((s) => html`
         <option value="${s.id}" ?selected=${s.id == selected}>${s.prenom} ${s.nom}</option>
     `);
-
-    const withPresence = (interpretes) => interpretes.map((i) => ({ ...i, is_present: presences.has(i.id) }));
 
     return html`
     <div class="card mb-3">
@@ -126,8 +122,8 @@ export function matchDashboard(match, interpretes, remplacements_potentiels, sta
                         <label class="col-3 col-form-label" for="arbitre">Arbitre</label>
                         <div class="col-9">
                             <select class="form-select" id="arbitre" name="id_arbitre" required @change=${onStaffUpdate}>
-                                <option value="" ?selected=${!id_arbitre} disabled>Sélectionnez...</option>
-                                ${staffOptions(id_arbitre)}
+                                <option value="" ?selected=${!staff.arbitre} disabled>Sélectionnez...</option>
+                                ${staffOptions(staff.arbitre)}
                             </select>
                         </div>
                     </div>
@@ -135,8 +131,8 @@ export function matchDashboard(match, interpretes, remplacements_potentiels, sta
                         <label class="col-3 col-form-label" for="stats">Stats</label>
                         <div class="col-9">
                             <select class="form-select" id="stats" name="id_stats" required @change=${onStaffUpdate}>
-                                <option value="" ?selected=${!id_stats} disabled>Sélectionnez...</option>
-                                ${staffOptions(id_stats)}
+                                <option value="" ?selected=${!staff.stats} disabled>Sélectionnez...</option>
+                                ${staffOptions(staff.stats)}
                             </select>
                         </div>
                     </div>
@@ -153,17 +149,15 @@ export function matchDashboard(match, interpretes, remplacements_potentiels, sta
             <div class="d-flex gap-2">
                 ${interpretesListForMatch(
                     statut,
-                    withPresence(interpretes1),
-                    remplacants_potentiels_1,
+                    match.equipes[0],
                     { equipe: etoiles.equipe1, arbitre: etoiles.arbitre },
-                    handlersFor(1),
+                    handlersFor(0),
                 )}
                 ${interpretesListForMatch(
                     statut,
-                    withPresence(interpretes2),
-                    remplacants_potentiels_2,
+                    match.equipes[1],
                     { equipe: etoiles.equipe2, arbitre: etoiles.arbitre },
-                    handlersFor(2)
+                    handlersFor(1)
                 )}
             </div>
         </div>

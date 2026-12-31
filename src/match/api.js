@@ -22,20 +22,38 @@ export async function getMatch(id) {
   const { data, error } = await supabase
   .from('match')
   .select(`
-    *,
+    id, statut,
+    plateau, heure_debut, 
     equipe1:equipe!id_equipe1(id, nom, id_ecole, photo),
     equipe2:equipe!id_equipe2(id, nom, id_ecole, photo),
-    tournoi(annee_saison, date)
+    tournoi(annee_saison, date),
+    impros:impro(*, penalite(*, interprete(prenom, nom, numero, equipe(id, nom)), equipe(nom)))
   `)
   .eq('id', id)
   .single();
 
   if (error) throw error;
 
-  const { id_etoile1, id_etoile2, id_etoile_arbitre, ...match } = data;
+  const { equipe1, equipe2, plateau, heure_debut, tournoi, ...match } = data;
 
-  return { ...match, etoiles: {equipe1: id_etoile1, equipe2: id_etoile2, arbitre: id_etoile_arbitre} };
-  
+  return { ...match, saison: tournoi.annee_saison, localisation: { plateau, heure_debut, date: tournoi.date }, equipes: [equipe1, equipe2] };
+}
+
+export async function getMatchDashboardData(id) {
+  const { data, error } = await supabase
+    .from('match')
+    .select(`
+      id_stats, id_arbitre,
+      id_etoile1, id_etoile2, id_etoile_arbitre
+    `)
+    .eq('id', id)
+    .single();
+
+    if (error) throw error;
+
+    const { id_etoile1, id_etoile2, id_etoile_arbitre, id_arbitre, id_stats } = data;
+
+    return { staff: {arbitre: id_arbitre, stats: id_stats}, etoiles: {equipe1: id_etoile1, equipe2: id_etoile2, arbitre: id_etoile_arbitre} };
 }
 
 export async function getMatchsParTournoi(id) {
@@ -99,13 +117,14 @@ export async function updateArbitreMatch(id, id_arbitre) {
   return data[0];
 }
 
+// Colonnes en BD pour savoir quoi mettre à jour
 const COLONNES_ETOILE = {
-  1: 'id_etoile1',
-  2: 'id_etoile2',
+  0: 'id_etoile1',
+  1: 'id_etoile2',
   'arbitre': 'id_etoile_arbitre',
 };
 
-// etoile: 1 || 2 || 'arbitre'
+// etoile: 0 || 1 || 'arbitre'
 export async function updateEtoileMatch(id, id_interprete, etoile) {
   const colonne = COLONNES_ETOILE[etoile];
   if (!colonne) throw new Error(`Étoile inconnue : ${etoile}`);

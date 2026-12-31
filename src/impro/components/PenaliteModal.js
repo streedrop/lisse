@@ -10,7 +10,7 @@ import { notifyError, notifySuccess } from "../../components/toastNotification";
 import './styles.css'
 import { createPenalite } from "../api";
 
-export function penaliteForm(equipes, interpretes, onChange){
+export function penaliteForm(equipes, onChange){
 
     let id_impro;
 
@@ -62,7 +62,7 @@ export function penaliteForm(equipes, interpretes, onChange){
                 <div class="modal-body d-flex flex-column gap-3">
                     ${penaliteSelector()}
 
-                    ${equipeOrInterpreteSelector(equipes, interpretes)}
+                    ${equipeOrInterpreteSelector(equipes)}
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>

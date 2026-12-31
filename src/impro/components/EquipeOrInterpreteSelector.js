@@ -1,9 +1,8 @@
 import { html, render } from "lit-html";
 
-export function equipeOrInterpreteSelector(equipes, interpretes) {
+export function equipeOrInterpreteSelector(equipes) {
 
-    const { equipe1, equipe2 } = equipes;
-    const { interpretes1, interpretes2 } = interpretes;
+    const [ equipe1, equipe2 ] = equipes;
 
     const container = document.createElement('div');
 
@@ -13,12 +12,12 @@ export function equipeOrInterpreteSelector(equipes, interpretes) {
             <select class="form-select" id="interprete" name="id_interprete">
                 <option selected disabled value="">Choisir l'interprète</option>
                 <optgroup label="${equipe1.nom}">
-                    ${interpretes1.map(i => html`
+                    ${equipe1.interpretes.map(i => html`
                         <option value="${i.id}">${i.prenom} ${i.nom}</option>
                     `)}
                 </optgroup>
                 <optgroup label="${equipe2.nom}">
-                    ${interpretes2.map(i => html`
+                    ${equipe2.interpretes.map(i => html`
                         <option value="${i.id}">${i.prenom} ${i.nom}</option>
                     `)}
                 </optgroup>
