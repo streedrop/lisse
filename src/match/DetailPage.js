@@ -15,6 +15,7 @@ import { getInterpretesParEcole, getInterpretesParEquipe } from '../interprete/a
 
 import { publicUrl } from '../photo';
 import { getHourInt, formatTime, formatDate } from '../helpers/date';
+import { penaliteForm } from '../impro/components/PenaliteModal';
 
 // Retire les subs d'avant aux interprètes et ajoute les subs actuels selon l'ID de l'équipe.
 function withSubs(id_equipe, interpretes, remplacements) {
@@ -37,8 +38,8 @@ export async function pageMatch({ id }) {
 
     let match, impros;
     let staff = null;
-    let interpretes_equipe1 = null;
-    let interpretes_equipe2 = null;
+    let interpretes1 = null;
+    let interpretes2 = null;
     let presences = null;
     let remplacants_potentiels_1 = null;
     let remplacants_potentiels_2 = null;
@@ -47,7 +48,7 @@ export async function pageMatch({ id }) {
     const draw = () => {
         const { equipe1, equipe2, statut, heure_debut, plateau, etoiles } = match;
         const { date } = match.tournoi;
-        const score = resolveScore(impros);
+        const score = resolveScore(impros, {id1: equipe1.id, id2: equipe2.id});
 
         render(html`
             <div class="card">
@@ -85,7 +86,7 @@ export async function pageMatch({ id }) {
 
             ${canEdit ? 
                 matchDashboard(match, 
-                    { interpretes_equipe1, interpretes_equipe2 },
+                    { interpretes1, interpretes2 },
                     { remplacants_potentiels_1, remplacants_potentiels_2 },
                     staff, etoiles, presences, 
                     {
@@ -100,8 +101,10 @@ export async function pageMatch({ id }) {
                 improsList(impros, equipe1.nom, equipe2.nom, reloadImpros)
             : ''}
 
-            ${canEdit && statut === 'en_cours' ?
-                improForm(equipe1.nom, equipe2.nom, id, impros.length + 1, reloadImpros)
+            ${canEdit && statut === 'en_cours' ? html`
+                ${improForm(equipe1.nom, equipe2.nom, id, impros.length + 1, reloadImpros)}
+                ${penaliteForm({equipe1, equipe2}, {interpretes1, interpretes2}, reloadImpros)}
+            `
             : ''}
         `, container);
     };
@@ -128,7 +131,7 @@ export async function pageMatch({ id }) {
 
         // Variable selector
         const id_equipe = equipe === 1 ? match.id_equipe1 : match.id_equipe2;
-        const interpretes = equipe === 1 ? interpretes_equipe1 : interpretes_equipe2;
+        const interpretes = equipe === 1 ? interpretes1 : interpretes2;
         let potentiels = equipe === 1 ? remplacants_potentiels_1 : remplacants_potentiels_2;
 
         // Mettre à jour les interprètes
@@ -147,10 +150,10 @@ export async function pageMatch({ id }) {
 
         // Réassigner les variables de la bonne équipe
         if (equipe === 1) {
-            interpretes_equipe1 = nouveaux_interpretes;
+            interpretes1 = nouveaux_interpretes;
             remplacants_potentiels_1 = potentiels;
         } else {
-            interpretes_equipe2 = nouveaux_interpretes;
+            interpretes2 = nouveaux_interpretes;
             remplacants_potentiels_2 = potentiels;
         }
 
@@ -171,7 +174,7 @@ export async function pageMatch({ id }) {
     if (canEdit) {
         let remplacements;
 
-        [staff, interpretes_equipe1, interpretes_equipe2, presences, remplacements, remplacants_potentiels_1, remplacants_potentiels_2] = await Promise.all([
+        [staff, interpretes1, interpretes2, presences, remplacements, remplacants_potentiels_1, remplacants_potentiels_2] = await Promise.all([
             getStaff(match.tournoi.annee_saison),
             getInterpretesParEquipe(match.id_equipe1),
             getInterpretesParEquipe(match.id_equipe2),
@@ -182,12 +185,12 @@ export async function pageMatch({ id }) {
         ]);
 
         // Ajouter les subs actuels aux équipes
-        interpretes_equipe1 = withSubs(match.id_equipe1, interpretes_equipe1, remplacements);
-        interpretes_equipe2 = withSubs(match.id_equipe2, interpretes_equipe2, remplacements);
+        interpretes1 = withSubs(match.id_equipe1, interpretes1, remplacements);
+        interpretes2 = withSubs(match.id_equipe2, interpretes2, remplacements);
 
         // Les remplaçants potentiels contiennent tous les interprètes de l'école (getInterpretesParEcole). Retirer ceux qui sont dans les interprètes actuels.
-        remplacants_potentiels_1 = remplacants_potentiels_1.filter(r => !interpretes_equipe1.some(i => i.id === r.id));
-        remplacants_potentiels_2 = remplacants_potentiels_2.filter(r => !interpretes_equipe2.some(i => i.id === r.id));
+        remplacants_potentiels_1 = remplacants_potentiels_1.filter(r => !interpretes1.some(i => i.id === r.id));
+        remplacants_potentiels_2 = remplacants_potentiels_2.filter(r => !interpretes2.some(i => i.id === r.id));
     }
 
     // Premier draw du container

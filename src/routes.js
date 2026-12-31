@@ -1,6 +1,7 @@
 import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.min.css';
+import 'tom-select/dist/css/tom-select.bootstrap5.css';
 
 import './styles/palette.css';
 import './styles/fonts.js';

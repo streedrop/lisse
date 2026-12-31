@@ -67,10 +67,7 @@ export function improForm(equipe1, equipe2, id_match, numero, onChange){
                 </div>
             </div>
             <div class="row">
-                <div class="col-3 align-self-end">
-                    <button type="submit" class="btn btn-primary">Ajouter</button>
-                </div>
-                <div class="col-9">
+                <div class="col-9 order-2">
                     <div class="form-check form-check-reverse">
                         <input class="form-check-input" type="checkbox" name="point_equipe1" id="point_equipe1">
                         <label class="form-check-label" for="point_equipe1"><span class="fw-bold">+1 Point </span>${equipe1}</label>
@@ -79,6 +76,9 @@ export function improForm(equipe1, equipe2, id_match, numero, onChange){
                         <input class="form-check-input" type="checkbox" name="point_equipe2" id="point_equipe2">
                         <label class="form-check-label" for="point_equipe2"><span class="fw-bold">+1 Point </span>${equipe2}</label>
                     </div>
+                </div>
+                <div class="col-3 align-self-end order-1">
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
                 </div>
             </div>
         </form>

@@ -1,0 +1,15 @@
+export const PENALITES = new Map([
+    [1, 'Accessoire illégal'],
+    [2, 'Cabotinage'],
+    [3, 'Cliché'],
+    [4, 'Confusion'],
+    [5, 'Décrochage'],
+    [6, 'Décorum'],
+    [7, 'Manque d’écoute'],
+    [8, 'Non-respect de la carte'],
+    [9, 'Non-respect du thème'],
+    [10, 'Procédure illégale'],
+    [11, 'Refus de passe'],
+    [12, 'Retard de jeu'],
+    [13, 'Rudesse'],
+]);

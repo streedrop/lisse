@@ -1,0 +1,4 @@
+.ts-dropdown .create,
+.ts-dropdown .create.active {
+    color: var(--bs-body-color);
+}

@@ -29,7 +29,7 @@ const ACTIONS = {
 
 export function matchDashboard(match, interpretes, remplacements_potentiels, staff, etoiles, presences, handlers) {
     const { id, statut, id_stats, id_arbitre } = match;
-    const { interpretes_equipe1, interpretes_equipe2 } = interpretes;
+    const { interpretes1, interpretes2 } = interpretes;
     const { remplacants_potentiels_1, remplacants_potentiels_2 } = remplacements_potentiels;
     const { onMatchChange, onPresenceChange, onSubChange } = handlers;
 
@@ -153,14 +153,14 @@ export function matchDashboard(match, interpretes, remplacements_potentiels, sta
             <div class="d-flex gap-2">
                 ${interpretesListForMatch(
                     statut,
-                    withPresence(interpretes_equipe1),
+                    withPresence(interpretes1),
                     remplacants_potentiels_1,
                     { equipe: etoiles.equipe1, arbitre: etoiles.arbitre },
                     handlersFor(1),
                 )}
                 ${interpretesListForMatch(
                     statut,
-                    withPresence(interpretes_equipe2),
+                    withPresence(interpretes2),
                     remplacants_potentiels_2,
                     { equipe: etoiles.equipe2, arbitre: etoiles.arbitre },
                     handlersFor(2)

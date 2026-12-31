@@ -19,6 +19,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
-    "lit-html": "^3.3.3"
+    "lit-html": "^3.3.3",
+    "tom-select": "^2.7.0"
   }
 }
