@@ -13,12 +13,12 @@ export function equipeOrInterpreteSelector(equipes) {
                 <option selected disabled value="">Choisir l'interprète</option>
                 <optgroup label="${equipe1.nom}">
                     ${equipe1.interpretes.map(i => html`
-                        <option value="${i.id}">${i.prenom} ${i.nom}</option>
+                        <option value="${i.id_equipe}-${i.id}">${i.prenom} ${i.nom}</option>
                     `)}
                 </optgroup>
                 <optgroup label="${equipe2.nom}">
                     ${equipe2.interpretes.map(i => html`
-                        <option value="${i.id}">${i.prenom} ${i.nom}</option>
+                        <option value="${i.id_equipe}-${i.id}">${i.prenom} ${i.nom}</option>
                     `)}
                 </optgroup>
             </select>

@@ -26,16 +26,23 @@ export function penaliteForm(equipes, onChange){
 
         // id_penalite sera Number si choisi dans la liste
         const id_penalite = data.get('penalite');
-        const is_id = /^\d+$/.test(id_penalite);
+        const is_existing_id = /^\d+$/.test(id_penalite);
 
+        const is_interprete = data.has('id_interprete');
+
+        // Dans le form, choisir un interprète envoie la value "[id_equipe]-[id_interprete]" alors on doit split.
+        // Si on a choisi une équipe, on fake split pour pouvoir utiliser la constante
+        const equipe_interprete = is_interprete ? data.get('id_interprete').split('-') : [data.get('id_equipe'), null];
+
+        // Fct rapide pour changer les strings en nombres
         const numberOrNull = (v) => v ? Number(v) : null;
 
         const penalite = {
             id_impro: numberOrNull(id_impro),
-            id_equipe: numberOrNull(data.get('id_equipe')),
-            id_interprete: numberOrNull(data.get('id_interprete')),
-            id_penalite: is_id ? Number(id_penalite) : null,
-            titre_si_autre: !is_id ? id_penalite.trim() || null : null
+            id_equipe: numberOrNull(equipe_interprete[0]),
+            id_interprete: numberOrNull(equipe_interprete[1]),
+            id_penalite: is_existing_id ? Number(id_penalite) : null,
+            titre_si_autre: !is_existing_id ? id_penalite.trim() || null : null
         };
 
         try {

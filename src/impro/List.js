@@ -11,11 +11,11 @@ function resolveImproWinner({ point_equipe1: p1, point_equipe2: p2 }, equipe1, e
     return `Point:  ${gagnant} !`;
 }
 
-export function improsList(impros, equipe1, equipe2, onChange){
+export function improsList(statut, impros, equipe1, equipe2, onChange){
     return html`
         <h2>Impros</h2>
         <div class="d-flex flex-column gap-2 w-75">
-            ${impros.map((impro) => improListItem(impro, resolveImproWinner(impro, equipe1, equipe2), onChange))}
+            ${impros.map((impro) => improListItem(statut, impro, resolveImproWinner(impro, equipe1, equipe2), onChange))}
         </div>
     `
 }

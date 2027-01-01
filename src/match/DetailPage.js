@@ -51,7 +51,7 @@ export async function pageMatch({ id }) {
             : ''}
 
             ${(canEdit && statut === 'en_cours') || impros.length ? 
-                improsList(impros, equipes[0].nom, equipes[1].nom, reloadImpros)
+                improsList(statut, impros, equipes[0].nom, equipes[1].nom, reloadImpros)
             : ''}
 
             ${canEdit && statut === 'en_cours' ? html`

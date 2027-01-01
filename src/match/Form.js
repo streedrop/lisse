@@ -17,12 +17,12 @@ export async function matchForm(id_tournoi, annee, onChange){
         const plateau = e.relatedTarget?.dataset.plateau ?? '';
         
         e.target.querySelector('#plateau').value = plateau;
-        e.target.querySelector('#plateau').disabled = Boolean(plateau);
+        e.target.querySelector('#plateau').disabled = !!plateau;
         
         const heure_debut = e.relatedTarget?.dataset.heure ?? '';
 
         e.target.querySelector('#heure_debut').value = formatTime(heure_debut);
-        e.target.querySelector('#heure_debut').disabled = Boolean(heure_debut);
+        e.target.querySelector('#heure_debut').disabled = !!heure_debut;
         
     }
 
